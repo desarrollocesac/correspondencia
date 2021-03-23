@@ -1,10 +1,11 @@
 ﻿using Base.Web.Contracts;
+using Base.Web.Data;
+using Base.Web.Data.Entities;
 using Base.Web.Services;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace Base.Web.Extensions
 {
@@ -12,5 +13,27 @@ namespace Base.Web.Extensions
     {
         public static void ConfigureLoggerService(this IServiceCollection services) =>
             services.AddScoped<ILoggerManager, LoggerManagerService>();
+
+        public static void ConfigureMysqlContext(this IServiceCollection services,
+            IConfiguration configuration) => services.AddDbContextPool<BaseContext>(options => options
+                                    .UseMySql(configuration.GetConnectionString("DefaultConnection")));
+
+        public static void ConfigureIdentity(this IServiceCollection services)
+        {
+            var builder = services.AddIdentityCore<Usuario>(opts =>
+            {
+                opts.Password.RequireDigit = false;
+                opts.Password.RequireLowercase = false;
+                opts.Password.RequireUppercase = false;
+                opts.Password.RequireNonAlphanumeric = false;
+                opts.Password.RequiredLength = 6;
+                opts.User.RequireUniqueEmail = true;
+            });
+
+            builder = new IdentityBuilder(builder.UserType, typeof(IdentityRole),
+                builder.Services);
+            builder.AddEntityFrameworkStores<BaseContext>()
+                .AddDefaultTokenProviders();
+        }
     }
 }
