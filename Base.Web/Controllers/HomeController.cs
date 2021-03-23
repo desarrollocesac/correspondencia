@@ -1,4 +1,5 @@
-﻿using Base.Web.Models;
+﻿using Base.Web.Contracts;
+using Base.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using System;
@@ -11,15 +12,21 @@ namespace Base.Web.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private ILoggerManager _logger;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILoggerManager logger)
         {
             _logger = logger;
         }
 
         public IActionResult Index()
         {
+            _logger.LogInfo("Here is info message from our values controller.");
+            _logger.LogDebug("Here is debug message from our values controller.");
+            _logger.LogWarn("Here is warn message from our values controller.");
+            _logger.LogError("Here is an error message from our values controller.");
+
+
             return View();
         }
 

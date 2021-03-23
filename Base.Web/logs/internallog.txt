@@ -1,0 +1,460 @@
+2021-03-23 10:17:54.3804 Debug ScanAssembly('NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c')
+2021-03-23 10:17:54.8344 Debug Found assembly location directory: 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\bin\Debug\netcoreapp3.1' (NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c)
+2021-03-23 10:17:54.8453 Debug Search for auto loading files in location: C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\bin\Debug\netcoreapp3.1
+2021-03-23 10:17:54.8621 Debug Start auto loading, location: C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\bin\Debug\netcoreapp3.1
+2021-03-23 10:17:54.8621 Info Auto loading assembly file: C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\bin\Debug\netcoreapp3.1\NLog.Extensions.Logging.dll
+2021-03-23 10:17:54.8818 Info Loading assembly file: C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\bin\Debug\netcoreapp3.1\NLog.Extensions.Logging.dll
+2021-03-23 10:17:54.9121 Info NLog.Extensions.Logging, Version=1.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 1.7.1.1487. Product version: 1.7.1+d96c28dcde7476268e67387aecfb6e673b4a423d. GlobalAssemblyCache: False
+2021-03-23 10:17:54.9121 Debug ScanAssembly('NLog.Extensions.Logging, Version=1.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c')
+2021-03-23 10:17:54.9314 Info Auto loading assembly file: C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\bin\Debug\netcoreapp3.1\NLog.Extensions.Logging.dll succeeded!
+2021-03-23 10:17:54.9416 Trace Assembly 'Microsoft.Extensions.Logging, Version=3.1.13.0, Culture=neutral, PublicKeyToken=adb9793829ddae60' will be hidden in callsite stacktrace
+2021-03-23 10:17:54.9416 Trace Assembly 'Microsoft.Extensions.Logging.Abstractions, Version=3.1.13.0, Culture=neutral, PublicKeyToken=adb9793829ddae60' will be hidden in callsite stacktrace
+2021-03-23 10:17:54.9618 Trace Assembly 'NLog.Extensions.Logging, Version=1.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c' will be hidden in callsite stacktrace
+2021-03-23 10:17:54.9702 Debug Auto loading done
+2021-03-23 10:17:54.9702 Info Message Template Auto Format enabled
+2021-03-23 10:17:55.0140 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:55.0284 Trace Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:17:55.0462 Debug Setting 'NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper.uppercase' to 'true'
+2021-03-23 10:17:55.0462 Trace Wrapping NLog.LayoutRenderers.LevelLayoutRenderer with NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper
+2021-03-23 10:17:55.0660 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:55.0660 Trace Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:17:55.0873 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:55.0962 Trace Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:17:55.1151 Trace  Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:17:55.1294 Trace  Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:17:55.1460 Trace   Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:17:55.1560 Trace   Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:17:55.1560 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:55.1784 Trace Scanning LoggerNameLayoutRenderer 'Layout Renderer: ${logger}'
+2021-03-23 10:17:55.1873 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:55.1873 Trace Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:17:55.2139 Debug Setting 'NLog.Targets.FileTarget.name' to 'logfile'
+2021-03-23 10:17:55.2235 Debug Setting 'NLog.Targets.FileTarget.fileName' to 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'
+2021-03-23 10:17:55.2356 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:55.2356 Trace Scanning ShortDateLayoutRenderer 'Layout Renderer: ${shortdate}'
+2021-03-23 10:17:55.2569 Debug Setting 'NLog.Targets.FileTarget.layout' to '${longdate} ${level:uppercase=true} ${message}'
+2021-03-23 10:17:55.2663 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:55.2663 Trace Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:17:55.2855 Debug Setting 'NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper.uppercase' to 'true'
+2021-03-23 10:17:55.2965 Trace Wrapping NLog.LayoutRenderers.LevelLayoutRenderer with NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper
+2021-03-23 10:17:55.2965 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:55.3170 Trace Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:17:55.3281 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:55.3281 Trace Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:17:55.3558 Trace  Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:17:55.3678 Trace  Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:17:55.3797 Trace   Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:17:55.3916 Trace   Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:17:55.3916 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:55.4151 Trace Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:17:55.4287 Info Adding target FileTarget(Name=logfile)
+2021-03-23 10:17:55.4413 Debug Registered target logfile: NLog.Targets.FileTarget
+2021-03-23 10:17:55.4541 Trace ParseRulesElement
+2021-03-23 10:17:55.5153 Debug Watching path 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web' filter 'nlog.config' for changes.
+2021-03-23 10:17:55.5383 Debug --- NLog configuration dump ---
+2021-03-23 10:17:55.5594 Debug Targets:
+2021-03-23 10:17:55.5773 Debug File Target[logfile]
+2021-03-23 10:17:55.5886 Debug Rules:
+2021-03-23 10:17:55.6044 Debug logNamePattern: (:All) levels: [ Debug Info Warn Error Fatal ] appendTo: [ logfile ]
+2021-03-23 10:17:55.6178 Debug --- End of NLog configuration dump ---
+2021-03-23 10:17:55.6406 Trace FindReachableObject<System.Object>:
+2021-03-23 10:17:55.6681 Trace Scanning LoggingRule 'logNamePattern: (:All) levels: [ Debug Info Warn Error Fatal ] appendTo: [ logfile ]'
+2021-03-23 10:17:55.7123 Trace  Scanning Property Targets 'System.Collections.Generic.List`1[NLog.Targets.Target]' System.Collections.Generic
+2021-03-23 10:17:55.7265 Trace  Scanning FileTarget 'File Target[logfile]'
+2021-03-23 10:17:55.7449 Trace   Scanning Property FileName ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'' NLog.Layouts
+2021-03-23 10:17:55.7555 Trace   Scanning SimpleLayout ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt''
+2021-03-23 10:17:55.7665 Trace    Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:17:55.7665 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:17:55.7836 Trace    Scanning ShortDateLayoutRenderer 'Layout Renderer: ${shortdate}'
+2021-03-23 10:17:55.7836 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:17:55.8017 Trace   Scanning Property Layout ''${longdate} ${level:uppercase=true} ${message}'' NLog.Layouts
+2021-03-23 10:17:55.8017 Trace   Scanning SimpleLayout ''${longdate} ${level:uppercase=true} ${message}''
+2021-03-23 10:17:55.8182 Trace    Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:17:55.8182 Trace    Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:17:55.8350 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:17:55.8438 Trace    Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:17:55.8438 Trace     Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:17:55.8603 Trace     Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:17:55.8603 Trace      Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:17:55.8764 Trace      Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:17:55.8764 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:17:55.8938 Trace    Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:17:55.8938 Trace   Scanning Property LineEnding 'Default' NLog.Targets
+2021-03-23 10:17:55.9111 Trace  Scanning Property ChildRules 'System.Collections.Generic.List`1[NLog.Config.LoggingRule]' System.Collections.Generic
+2021-03-23 10:17:55.9111 Trace  Scanning Property Filters 'System.Collections.Generic.List`1[NLog.Filters.Filter]' System.Collections.Generic
+2021-03-23 10:17:55.9305 Info Validating config: TargetNames=logfile, ConfigItems=14, FilePath=C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web/nlog.config
+2021-03-23 10:17:55.9407 Debug Unused target checking is started... Rule Count: 1, Target Count: 1
+2021-03-23 10:17:55.9560 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 1, Unused Target Count: 0
+2021-03-23 10:17:55.9560 Trace Initializing Layout Renderer: ${message}
+2021-03-23 10:17:55.9739 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:17:55.9739 Trace Initializing Layout Renderer: ${level}
+2021-03-23 10:17:55.9905 Trace Initializing SimpleLayout=Layout Renderer: ${level}
+2021-03-23 10:17:56.0032 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:56.0032 Trace Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:17:56.0205 Trace  Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:17:56.0205 Trace  Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:17:56.0409 Trace Initializing Layout Renderer: ${uppercase}
+2021-03-23 10:17:56.0502 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:17:56.0502 Trace Initializing Layout Renderer: ${longdate}
+2021-03-23 10:17:56.0666 Trace Initializing '${longdate} ${level:uppercase=true} ${message}'
+2021-03-23 10:17:56.0666 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:56.0838 Trace Scanning SimpleLayout ''${longdate} ${level:uppercase=true} ${message}''
+2021-03-23 10:17:56.0838 Trace  Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:17:56.1008 Trace  Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:17:56.1322 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:17:56.1405 Trace  Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:17:56.1405 Trace   Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:17:56.1575 Trace   Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:17:56.1575 Trace    Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:17:56.1749 Trace    Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:17:56.1749 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:17:56.1915 Trace  Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:17:56.1915 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:17:56.2083 Trace Initializing Layout Renderer: ${shortdate}
+2021-03-23 10:17:56.2083 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:17:56.2255 Trace Initializing 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'
+2021-03-23 10:17:56.2339 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:17:56.2339 Trace Scanning SimpleLayout ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt''
+2021-03-23 10:17:56.2515 Trace  Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:17:56.2515 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:17:56.2684 Trace  Scanning ShortDateLayoutRenderer 'Layout Renderer: ${shortdate}'
+2021-03-23 10:17:56.2684 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:17:56.2853 Trace Initializing File Target[logfile]
+2021-03-23 10:17:56.2853 Trace FindReachableObject<NLog.Layouts.Layout>:
+2021-03-23 10:17:56.3038 Trace Scanning FileTarget 'File Target[logfile]'
+2021-03-23 10:17:56.3123 Trace  Scanning Property FileName ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'' NLog.Layouts
+2021-03-23 10:17:56.3123 Trace  Scanning SimpleLayout ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt''
+2021-03-23 10:17:56.3391 Trace  Scanning Property Layout ''${longdate} ${level:uppercase=true} ${message}'' NLog.Layouts
+2021-03-23 10:17:56.3520 Trace  Scanning SimpleLayout ''${longdate} ${level:uppercase=true} ${message}''
+2021-03-23 10:17:56.3647 Trace  Scanning Property LineEnding 'Default' NLog.Targets
+2021-03-23 10:17:56.3805 Trace File Target[logfile] has 2 layouts
+2021-03-23 10:17:56.4080 Trace FileTarget(Name=logfile): Using appenderFactory: NLog.Internal.FileAppenders.RetryingMultiProcessFileAppender+Factory
+2021-03-23 10:17:57.6637 Debug Targets for Base.Web.Services.LoggerManagerService by level:
+2021-03-23 10:17:57.6727 Debug Trace =>
+2021-03-23 10:17:57.6727 Debug Debug => logfile
+2021-03-23 10:17:57.6912 Debug Info => logfile
+2021-03-23 10:17:57.6912 Debug Warn => logfile
+2021-03-23 10:17:57.7097 Debug Error => logfile
+2021-03-23 10:17:57.7181 Debug Fatal => logfile
+2021-03-23 10:17:57.7658 Debug FileTarget(Name=logfile): Preparing for new file 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\2021-03-23_logfile.txt'
+2021-03-23 10:17:57.7867 Debug Creating file appender: C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\2021-03-23_logfile.txt
+2021-03-23 10:17:57.8003 Trace Opening C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\2021-03-23_logfile.txt with allowFileSharedWriting=False
+2021-03-23 10:17:57.8313 Trace Opening C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\2021-03-23_logfile.txt with allowFileSharedWriting=False
+2021-03-23 10:17:57.8489 Trace Opening C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\2021-03-23_logfile.txt with allowFileSharedWriting=False
+2021-03-23 10:17:57.8651 Trace Opening C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\2021-03-23_logfile.txt with allowFileSharedWriting=False
+2021-03-23 10:18:02.4823 Info Configuration file change detected! Reloading in 1000ms...
+2021-03-23 10:18:03.4999 Info Reloading configuration...
+2021-03-23 10:18:03.5186 Info Configuring from an XML element in C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web/nlog.config...
+2021-03-23 10:18:03.5186 Trace ParseNLogElement
+2021-03-23 10:18:03.5336 Trace ParseNLogConfig
+2021-03-23 10:18:03.5336 Info Message Template Auto Format enabled
+2021-03-23 10:18:03.5513 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:03.5513 Trace Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:18:03.5667 Debug Setting 'NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper.uppercase' to 'true'
+2021-03-23 10:18:03.5667 Trace Wrapping NLog.LayoutRenderers.LevelLayoutRenderer with NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper
+2021-03-23 10:18:03.5838 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:03.5946 Trace Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:03.5946 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:03.6130 Trace Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:18:03.6130 Trace  Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:18:03.6327 Trace  Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:18:03.6409 Trace   Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:03.6409 Trace   Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:03.6569 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:03.6569 Trace Scanning LoggerNameLayoutRenderer 'Layout Renderer: ${logger}'
+2021-03-23 10:18:03.6730 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:03.6730 Trace Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:18:03.6878 Debug Setting 'NLog.Targets.FileTarget.name' to 'logfile'
+2021-03-23 10:18:03.6878 Debug Setting 'NLog.Targets.FileTarget.fileName' to 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'
+2021-03-23 10:18:03.7044 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:03.7044 Trace Scanning ShortDateLayoutRenderer 'Layout Renderer: ${shortdate}'
+2021-03-23 10:18:03.7204 Debug Setting 'NLog.Targets.FileTarget.layout' to '${longdate} ${level:uppercase=true} ${message}'
+2021-03-23 10:18:03.7204 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:03.7374 Trace Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:18:03.7374 Debug Setting 'NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper.uppercase' to 'true'
+2021-03-23 10:18:03.7519 Trace Wrapping NLog.LayoutRenderers.LevelLayoutRenderer with NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper
+2021-03-23 10:18:03.7519 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:03.7703 Trace Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:03.7703 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:03.7849 Trace Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:18:03.7849 Trace  Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:18:03.8004 Trace  Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:18:03.8004 Trace   Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:03.8154 Trace   Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:03.8154 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:03.8335 Trace Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:18:03.8335 Info Adding target FileTarget(Name=logfile)
+2021-03-23 10:18:03.8505 Debug Registered target logfile: NLog.Targets.FileTarget
+2021-03-23 10:18:03.8505 Trace ParseRulesElement
+2021-03-23 10:18:03.8674 Debug Stopping file watching for path 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web' filter 'nlog.config'
+2021-03-23 10:18:03.8745 Info Closing old configuration.
+2021-03-23 10:18:03.8745 Debug LogFactory Flush with timeout=15 secs
+2021-03-23 10:18:03.8946 Trace Flushing all 1 targets...
+2021-03-23 10:18:03.8946 Trace ForEachItemInParallel() 1 items
+2021-03-23 10:18:03.9146 Trace FileTarget(Name=logfile): FlushAsync
+2021-03-23 10:18:03.9239 Trace Continuation invoked: 
+2021-03-23 10:18:03.9239 Trace Parallel task completed. 0 items remaining
+2021-03-23 10:18:03.9411 Debug Flush completed
+2021-03-23 10:18:03.9411 Trace FileTarget(Name=logfile): FlushAsync Done
+2021-03-23 10:18:03.9411 Debug Closing logging configuration...
+2021-03-23 10:18:03.9651 Trace Closing File Target[logfile]
+2021-03-23 10:18:03.9754 Debug Closing target 'File Target[logfile]'.
+2021-03-23 10:18:03.9885 Trace FileTarget(Name=logfile): FinalizeFile 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\2021-03-23_logfile.txt, isArchiving: False'
+2021-03-23 10:18:03.9996 Debug FileAppender Closing Invalidate - C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\2021-03-23_logfile.txt
+2021-03-23 10:18:03.9996 Debug Closed target 'File Target[logfile]'.
+2021-03-23 10:18:04.0200 Trace Closing 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'
+2021-03-23 10:18:04.0200 Trace Closing Layout Renderer: ${literal}
+2021-03-23 10:18:04.0386 Trace Closing Layout Renderer: ${shortdate}
+2021-03-23 10:18:04.0386 Trace Closing Layout Renderer: ${literal}
+2021-03-23 10:18:04.0537 Trace Closing '${longdate} ${level:uppercase=true} ${message}'
+2021-03-23 10:18:04.0537 Trace Closing Layout Renderer: ${longdate}
+2021-03-23 10:18:04.0698 Trace Closing Layout Renderer: ${literal}
+2021-03-23 10:18:04.0773 Trace Closing Layout Renderer: ${uppercase}
+2021-03-23 10:18:04.0773 Trace Closing SimpleLayout=Layout Renderer: ${level}
+2021-03-23 10:18:04.0773 Trace Closing Layout Renderer: ${level}
+2021-03-23 10:18:04.1021 Trace Closing Layout Renderer: ${literal}
+2021-03-23 10:18:04.1130 Trace Closing Layout Renderer: ${message}
+2021-03-23 10:18:04.1261 Debug Finished closing logging configuration.
+2021-03-23 10:18:04.1261 Debug Watching path 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web' filter 'nlog.config' for changes.
+2021-03-23 10:18:04.1463 Debug --- NLog configuration dump ---
+2021-03-23 10:18:04.1563 Debug Targets:
+2021-03-23 10:18:04.1563 Debug File Target[logfile]
+2021-03-23 10:18:04.1745 Debug Rules:
+2021-03-23 10:18:04.1745 Debug logNamePattern: (:All) levels: [ Debug Info Warn Error Fatal ] appendTo: [ logfile ]
+2021-03-23 10:18:04.1938 Debug --- End of NLog configuration dump ---
+2021-03-23 10:18:04.2023 Trace FindReachableObject<System.Object>:
+2021-03-23 10:18:04.2023 Trace Scanning LoggingRule 'logNamePattern: (:All) levels: [ Debug Info Warn Error Fatal ] appendTo: [ logfile ]'
+2021-03-23 10:18:04.2184 Trace  Scanning Property Targets 'System.Collections.Generic.List`1[NLog.Targets.Target]' System.Collections.Generic
+2021-03-23 10:18:04.2184 Trace  Scanning FileTarget 'File Target[logfile]'
+2021-03-23 10:18:04.2339 Trace   Scanning Property FileName ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'' NLog.Layouts
+2021-03-23 10:18:04.2339 Trace   Scanning SimpleLayout ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt''
+2021-03-23 10:18:04.2499 Trace    Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:04.2499 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:04.2652 Trace    Scanning ShortDateLayoutRenderer 'Layout Renderer: ${shortdate}'
+2021-03-23 10:18:04.2652 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:04.2808 Trace   Scanning Property Layout ''${longdate} ${level:uppercase=true} ${message}'' NLog.Layouts
+2021-03-23 10:18:04.2808 Trace   Scanning SimpleLayout ''${longdate} ${level:uppercase=true} ${message}''
+2021-03-23 10:18:04.2808 Trace    Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:04.3041 Trace    Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:18:04.3041 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:04.3211 Trace    Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:18:04.3287 Trace     Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:18:04.3287 Trace     Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:18:04.3450 Trace      Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:04.3450 Trace      Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:04.3587 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:04.3587 Trace    Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:18:04.3587 Trace   Scanning Property LineEnding 'Default' NLog.Targets
+2021-03-23 10:18:04.3811 Trace  Scanning Property ChildRules 'System.Collections.Generic.List`1[NLog.Config.LoggingRule]' System.Collections.Generic
+2021-03-23 10:18:04.3811 Trace  Scanning Property Filters 'System.Collections.Generic.List`1[NLog.Filters.Filter]' System.Collections.Generic
+2021-03-23 10:18:04.3961 Info Validating config: TargetNames=logfile, ConfigItems=14, FilePath=C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web/nlog.config
+2021-03-23 10:18:04.3961 Debug Unused target checking is started... Rule Count: 1, Target Count: 1
+2021-03-23 10:18:04.4108 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 1, Unused Target Count: 0
+2021-03-23 10:18:04.4108 Trace Initializing Layout Renderer: ${message}
+2021-03-23 10:18:04.4242 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:18:04.4242 Trace Initializing Layout Renderer: ${level}
+2021-03-23 10:18:04.4410 Trace Initializing SimpleLayout=Layout Renderer: ${level}
+2021-03-23 10:18:04.4410 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:04.4575 Trace Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:18:04.4575 Trace  Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:04.4724 Trace  Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:04.4724 Trace Initializing Layout Renderer: ${uppercase}
+2021-03-23 10:18:04.4873 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:18:04.4873 Trace Initializing Layout Renderer: ${longdate}
+2021-03-23 10:18:04.5062 Trace Initializing '${longdate} ${level:uppercase=true} ${message}'
+2021-03-23 10:18:04.5153 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:04.5153 Trace Scanning SimpleLayout ''${longdate} ${level:uppercase=true} ${message}''
+2021-03-23 10:18:04.5371 Trace  Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:04.5472 Trace  Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:18:04.5472 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:04.5642 Trace  Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:18:04.5642 Trace   Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:18:04.5810 Trace   Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:18:04.5810 Trace    Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:04.5972 Trace    Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:04.5972 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:04.6140 Trace  Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:18:04.6240 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:18:04.6240 Trace Initializing Layout Renderer: ${shortdate}
+2021-03-23 10:18:04.6465 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:18:04.6552 Trace Initializing 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'
+2021-03-23 10:18:04.6552 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:04.6848 Trace Scanning SimpleLayout ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt''
+2021-03-23 10:18:04.6958 Trace  Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:04.7079 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:04.7296 Trace  Scanning ShortDateLayoutRenderer 'Layout Renderer: ${shortdate}'
+2021-03-23 10:18:04.7455 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:04.7614 Trace Initializing File Target[logfile]
+2021-03-23 10:18:04.7697 Trace FindReachableObject<NLog.Layouts.Layout>:
+2021-03-23 10:18:04.7815 Trace Scanning FileTarget 'File Target[logfile]'
+2021-03-23 10:18:04.7815 Trace  Scanning Property FileName ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'' NLog.Layouts
+2021-03-23 10:18:04.8002 Trace  Scanning SimpleLayout ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt''
+2021-03-23 10:18:04.8002 Trace  Scanning Property Layout ''${longdate} ${level:uppercase=true} ${message}'' NLog.Layouts
+2021-03-23 10:18:04.8166 Trace  Scanning SimpleLayout ''${longdate} ${level:uppercase=true} ${message}''
+2021-03-23 10:18:04.8166 Trace  Scanning Property LineEnding 'Default' NLog.Targets
+2021-03-23 10:18:04.8316 Trace File Target[logfile] has 2 layouts
+2021-03-23 10:18:04.8316 Trace FileTarget(Name=logfile): Using appenderFactory: NLog.Internal.FileAppenders.RetryingMultiProcessFileAppender+Factory
+2021-03-23 10:18:04.8457 Debug Targets for Base.Web.Services.LoggerManagerService by level:
+2021-03-23 10:18:04.8457 Debug Trace =>
+2021-03-23 10:18:04.8611 Debug Debug => logfile
+2021-03-23 10:18:04.8611 Debug Info => logfile
+2021-03-23 10:18:04.8770 Debug Warn => logfile
+2021-03-23 10:18:04.8770 Debug Error => logfile
+2021-03-23 10:18:04.8926 Debug Fatal => logfile
+2021-03-23 10:18:09.5013 Info Configuration file change detected! Reloading in 1000ms...
+2021-03-23 10:18:10.5167 Info Reloading configuration...
+2021-03-23 10:18:10.5332 Info Configuring from an XML element in C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web/nlog.config...
+2021-03-23 10:18:10.5480 Trace ParseNLogElement
+2021-03-23 10:18:10.5480 Trace ParseNLogConfig
+2021-03-23 10:18:10.5702 Info Message Template Auto Format enabled
+2021-03-23 10:18:10.5804 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:10.5804 Trace Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:18:10.6021 Debug Setting 'NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper.uppercase' to 'true'
+2021-03-23 10:18:10.6177 Trace Wrapping NLog.LayoutRenderers.LevelLayoutRenderer with NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper
+2021-03-23 10:18:10.6312 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:10.6432 Trace Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:10.6562 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:10.6562 Trace Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:18:10.6802 Trace  Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:18:10.6900 Trace  Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:18:10.6900 Trace   Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:10.7088 Trace   Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:10.7177 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:10.7177 Trace Scanning LoggerNameLayoutRenderer 'Layout Renderer: ${logger}'
+2021-03-23 10:18:10.7357 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:10.7357 Trace Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:18:10.7559 Debug Setting 'NLog.Targets.FileTarget.name' to 'logfile'
+2021-03-23 10:18:10.7657 Debug Setting 'NLog.Targets.FileTarget.fileName' to 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'
+2021-03-23 10:18:10.7657 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:10.7889 Trace Scanning ShortDateLayoutRenderer 'Layout Renderer: ${shortdate}'
+2021-03-23 10:18:10.7984 Debug Setting 'NLog.Targets.FileTarget.layout' to '${longdate} ${level:uppercase=true} ${message}'
+2021-03-23 10:18:10.7984 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:10.8192 Trace Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:18:10.8306 Debug Setting 'NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper.uppercase' to 'true'
+2021-03-23 10:18:10.8306 Trace Wrapping NLog.LayoutRenderers.LevelLayoutRenderer with NLog.LayoutRenderers.Wrappers.UppercaseLayoutRendererWrapper
+2021-03-23 10:18:10.8513 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:10.8611 Trace Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:10.8611 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:10.8808 Trace Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:18:10.8914 Trace  Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:18:10.8914 Trace  Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:18:10.9210 Trace   Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:10.9210 Trace   Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:10.9446 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:10.9534 Trace Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:18:10.9534 Info Adding target FileTarget(Name=logfile)
+2021-03-23 10:18:10.9725 Debug Registered target logfile: NLog.Targets.FileTarget
+2021-03-23 10:18:10.9725 Trace ParseRulesElement
+2021-03-23 10:18:10.9943 Debug Stopping file watching for path 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web' filter 'nlog.config'
+2021-03-23 10:18:11.0031 Info Closing old configuration.
+2021-03-23 10:18:11.0031 Debug LogFactory Flush with timeout=15 secs
+2021-03-23 10:18:11.0213 Trace Flushing all 1 targets...
+2021-03-23 10:18:11.0213 Trace ForEachItemInParallel() 1 items
+2021-03-23 10:18:11.0398 Trace FileTarget(Name=logfile): FlushAsync
+2021-03-23 10:18:11.0489 Trace Continuation invoked: 
+2021-03-23 10:18:11.0489 Trace Parallel task completed. 0 items remaining
+2021-03-23 10:18:11.0677 Debug Flush completed
+2021-03-23 10:18:11.0677 Trace FileTarget(Name=logfile): FlushAsync Done
+2021-03-23 10:18:11.0677 Debug Closing logging configuration...
+2021-03-23 10:18:11.0959 Trace Closing File Target[logfile]
+2021-03-23 10:18:11.0959 Debug Closing target 'File Target[logfile]'.
+2021-03-23 10:18:11.1147 Debug Closed target 'File Target[logfile]'.
+2021-03-23 10:18:11.1244 Trace Closing 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'
+2021-03-23 10:18:11.1244 Trace Closing Layout Renderer: ${literal}
+2021-03-23 10:18:11.1443 Trace Closing Layout Renderer: ${shortdate}
+2021-03-23 10:18:11.1443 Trace Closing Layout Renderer: ${literal}
+2021-03-23 10:18:11.1627 Trace Closing '${longdate} ${level:uppercase=true} ${message}'
+2021-03-23 10:18:11.1735 Trace Closing Layout Renderer: ${longdate}
+2021-03-23 10:18:11.1735 Trace Closing Layout Renderer: ${literal}
+2021-03-23 10:18:11.1965 Trace Closing Layout Renderer: ${uppercase}
+2021-03-23 10:18:11.2061 Trace Closing SimpleLayout=Layout Renderer: ${level}
+2021-03-23 10:18:11.2061 Trace Closing Layout Renderer: ${level}
+2021-03-23 10:18:11.2243 Trace Closing Layout Renderer: ${literal}
+2021-03-23 10:18:11.2243 Trace Closing Layout Renderer: ${message}
+2021-03-23 10:18:11.2424 Debug Finished closing logging configuration.
+2021-03-23 10:18:11.2520 Debug Watching path 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web' filter 'nlog.config' for changes.
+2021-03-23 10:18:11.2520 Debug --- NLog configuration dump ---
+2021-03-23 10:18:11.2704 Debug Targets:
+2021-03-23 10:18:11.2704 Debug File Target[logfile]
+2021-03-23 10:18:11.2880 Debug Rules:
+2021-03-23 10:18:11.2965 Debug logNamePattern: (:All) levels: [ Debug Info Warn Error Fatal ] appendTo: [ logfile ]
+2021-03-23 10:18:11.2965 Debug --- End of NLog configuration dump ---
+2021-03-23 10:18:11.3141 Trace FindReachableObject<System.Object>:
+2021-03-23 10:18:11.3141 Trace Scanning LoggingRule 'logNamePattern: (:All) levels: [ Debug Info Warn Error Fatal ] appendTo: [ logfile ]'
+2021-03-23 10:18:11.3326 Trace  Scanning Property Targets 'System.Collections.Generic.List`1[NLog.Targets.Target]' System.Collections.Generic
+2021-03-23 10:18:11.3326 Trace  Scanning FileTarget 'File Target[logfile]'
+2021-03-23 10:18:11.3506 Trace   Scanning Property FileName ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'' NLog.Layouts
+2021-03-23 10:18:11.3602 Trace   Scanning SimpleLayout ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt''
+2021-03-23 10:18:11.3602 Trace    Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:11.3860 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:11.3986 Trace    Scanning ShortDateLayoutRenderer 'Layout Renderer: ${shortdate}'
+2021-03-23 10:18:11.4098 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:11.4098 Trace   Scanning Property Layout ''${longdate} ${level:uppercase=true} ${message}'' NLog.Layouts
+2021-03-23 10:18:11.4285 Trace   Scanning SimpleLayout ''${longdate} ${level:uppercase=true} ${message}''
+2021-03-23 10:18:11.4379 Trace    Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:11.4379 Trace    Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:18:11.4578 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:11.4578 Trace    Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:18:11.4768 Trace     Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:18:11.4861 Trace     Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:18:11.4861 Trace      Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:11.5046 Trace      Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:11.5046 Trace    Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:11.5239 Trace    Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:18:11.5329 Trace   Scanning Property LineEnding 'Default' NLog.Targets
+2021-03-23 10:18:11.5329 Trace  Scanning Property ChildRules 'System.Collections.Generic.List`1[NLog.Config.LoggingRule]' System.Collections.Generic
+2021-03-23 10:18:11.5514 Trace  Scanning Property Filters 'System.Collections.Generic.List`1[NLog.Filters.Filter]' System.Collections.Generic
+2021-03-23 10:18:11.5514 Info Validating config: TargetNames=logfile, ConfigItems=14, FilePath=C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web/nlog.config
+2021-03-23 10:18:11.5698 Debug Unused target checking is started... Rule Count: 1, Target Count: 1
+2021-03-23 10:18:11.5808 Debug Unused target checking is completed. Total Rule Count: 1, Total Target Count: 1, Unused Target Count: 0
+2021-03-23 10:18:11.5808 Trace Initializing Layout Renderer: ${message}
+2021-03-23 10:18:11.6013 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:18:11.6131 Trace Initializing Layout Renderer: ${level}
+2021-03-23 10:18:11.6250 Trace Initializing SimpleLayout=Layout Renderer: ${level}
+2021-03-23 10:18:11.6250 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:11.6439 Trace Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:18:11.6439 Trace  Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:11.6628 Trace  Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:11.6734 Trace Initializing Layout Renderer: ${uppercase}
+2021-03-23 10:18:11.6734 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:18:11.6964 Trace Initializing Layout Renderer: ${longdate}
+2021-03-23 10:18:11.7088 Trace Initializing '${longdate} ${level:uppercase=true} ${message}'
+2021-03-23 10:18:11.7215 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:11.7215 Trace Scanning SimpleLayout ''${longdate} ${level:uppercase=true} ${message}''
+2021-03-23 10:18:11.7438 Trace  Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:11.7562 Trace  Scanning LongDateLayoutRenderer 'Layout Renderer: ${longdate}'
+2021-03-23 10:18:11.7665 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:11.7665 Trace  Scanning UppercaseLayoutRendererWrapper 'Layout Renderer: ${uppercase}'
+2021-03-23 10:18:11.7893 Trace   Scanning Property Inner 'SimpleLayout=Layout Renderer: ${level}' NLog.Layouts
+2021-03-23 10:18:11.7987 Trace   Scanning SimpleLayout 'SimpleLayout=Layout Renderer: ${level}'
+2021-03-23 10:18:11.7987 Trace    Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:11.8196 Trace    Scanning LevelLayoutRenderer 'Layout Renderer: ${level}'
+2021-03-23 10:18:11.8287 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:11.8287 Trace  Scanning MessageLayoutRenderer 'Layout Renderer: ${message}'
+2021-03-23 10:18:11.8492 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:18:11.8605 Trace Initializing Layout Renderer: ${shortdate}
+2021-03-23 10:18:11.8605 Trace Initializing Layout Renderer: ${literal}
+2021-03-23 10:18:11.8786 Trace Initializing 'C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'
+2021-03-23 10:18:11.8786 Trace FindReachableObject<NLog.Internal.IRenderable>:
+2021-03-23 10:18:11.8972 Trace Scanning SimpleLayout ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt''
+2021-03-23 10:18:11.9075 Trace  Scanning Property Renderers 'System.Collections.ObjectModel.ReadOnlyCollection`1[NLog.LayoutRenderers.LayoutRenderer]' System.Collections.ObjectModel
+2021-03-23 10:18:11.9075 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:11.9272 Trace  Scanning ShortDateLayoutRenderer 'Layout Renderer: ${shortdate}'
+2021-03-23 10:18:11.9272 Trace  Scanning LiteralLayoutRenderer 'Layout Renderer: ${literal}'
+2021-03-23 10:18:11.9454 Trace Initializing File Target[logfile]
+2021-03-23 10:18:11.9557 Trace FindReachableObject<NLog.Layouts.Layout>:
+2021-03-23 10:18:11.9557 Trace Scanning FileTarget 'File Target[logfile]'
+2021-03-23 10:18:11.9738 Trace  Scanning Property FileName ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt'' NLog.Layouts
+2021-03-23 10:18:11.9844 Trace  Scanning SimpleLayout ''C:\Proyectos\Proyectos Personales\Proyectos para comenzar programas\Web\Base\Base.Web\logs\${shortdate}_logfile.txt''
+2021-03-23 10:18:11.9844 Trace  Scanning Property Layout ''${longdate} ${level:uppercase=true} ${message}'' NLog.Layouts
+2021-03-23 10:18:12.0085 Trace  Scanning SimpleLayout ''${longdate} ${level:uppercase=true} ${message}''
+2021-03-23 10:18:12.0217 Trace  Scanning Property LineEnding 'Default' NLog.Targets
+2021-03-23 10:18:12.0342 Trace File Target[logfile] has 2 layouts
+2021-03-23 10:18:12.0342 Trace FileTarget(Name=logfile): Using appenderFactory: NLog.Internal.FileAppenders.RetryingMultiProcessFileAppender+Factory
+2021-03-23 10:18:12.0569 Debug Targets for Base.Web.Services.LoggerManagerService by level:
+2021-03-23 10:18:12.0664 Debug Trace =>
+2021-03-23 10:18:12.0664 Debug Debug => logfile
+2021-03-23 10:18:12.0853 Debug Info => logfile
+2021-03-23 10:18:12.0944 Debug Warn => logfile
+2021-03-23 10:18:12.0944 Debug Error => logfile
+2021-03-23 10:18:12.1151 Debug Fatal => logfile

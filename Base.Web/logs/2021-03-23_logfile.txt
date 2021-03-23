@@ -1,0 +1,4 @@
+2021-03-23 10:17:57.7380 INFO Here is info message from our values controller.
+2021-03-23 10:17:57.8313 DEBUG Here is debug message from our values controller.
+2021-03-23 10:17:57.8489 WARN Here is warn message from our values controller.
+2021-03-23 10:17:57.8651 ERROR Here is an error message from our values controller.
