@@ -1,0 +1,120 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Administracion de Usuarios
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            @(Html.DevExtreme().Button()
+                              .ID("add-item")
+                              .Text("Nuevo Usuario")
+                              .Type(ButtonType.Success)
+                              .OnClick("nuevo")
+                              )
+
+            <br />
+            <br />
+
+            @(Html.DevExtreme().DataGrid<Base.Web.Data.Entities.Usuario>()
+                        .ID("gridUsuario")
+                            .DataSource(d => d.Mvc()
+                            .Controller("Usuarios")
+                            .LoadAction("VerTodo")
+                            .InsertAction("Agregar")
+                            .UpdateAction("Actualizar")
+                            .DeleteAction("Eliminar")
+                            .Key("Id")
+    )
+    .Columns(columns => {
+
+        columns.AddFor(m => m).Visible(false);
+
+        columns.AddFor(m => m.UserName)
+            .Caption("Nombre Usuario");
+
+        columns.AddFor(m => m.Email)
+            .Caption("Correo");
+
+        columns.AddFor(m => m.PhoneNumber)
+            .Caption("Telefono");
+
+        columns.AddFor(m => m.Estado);
+
+        columns.Add().DataField("Password")
+            .Caption("Contraseña")
+            .Visible(false);
+
+    })
+    .RowAlternationEnabled(true)
+    .ShowRowLines(true)
+    .Paging(p => p.PageSize(10))
+    .Pager(p => p.ShowInfo(true))
+    .FilterRow(f => f.Visible(true))
+    .RemoteOperations(true)
+    //.HeaderFilter(f => f.Visible(true))
+    //.SearchPanel(s => s
+    //    .Visible(true)
+    //    .Width(250)
+    //    .Placeholder("Buscar"))
+    .ShowBorders(true)
+    .Editing(e => e
+        .Mode(GridEditMode.Popup)
+        .AllowAdding(false)
+        .AllowDeleting(true)
+        .AllowUpdating(true)
+        .Popup(p => p
+            .Title("Registrar o Editar Usuario")
+            .ShowTitle(true)
+            .Width(800)
+            .Height(300)
+            .Position(pos => pos
+                .My(HorizontalAlignment.Center, VerticalAlignment.Center)
+                .At(HorizontalAlignment.Center, VerticalAlignment.Center)
+                .Of(new JS("window")
+                )
+                )
+            )
+            .Form(f => f.Items(i =>
+            {
+                i.AddSimpleFor(m => m.UserName);
+                i.AddSimple().DataField("Password");
+                i.AddSimpleFor(m => m.Email);
+                i.AddSimpleFor(m => m.PhoneNumber);
+                i.AddSimpleFor(m => m.Estado);
+            }))
+        )
+        .OnCellPrepared("icono"))
+
+            <script>
+                function icono(e) {
+                    if (e.rowType === "data" && e.column.command === "edit") {
+
+                        var $links = e.cellElement.find(".dx-link");
+
+                        $links.text("");
+
+                        $links.filter(".dx-link-edit").addClass("dx-icon-edit");
+                        $links.filter(".dx-link-delete").addClass("dx-icon-trash");
+
+                    }
+
+                }
+
+                function nuevo() {
+                    $('#gridUsuario').dxDataGrid("instance").addRow();
+                }
+
+            </script>
+
+
+
+        </div>
+    </div>
+</div>
+

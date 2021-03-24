@@ -71,7 +71,7 @@ namespace Base.Web.Services
             return entidad;
         }
 
-        public async Task<bool> Actualizar(Guid id, SistemaDto dto)
+        public async Task<bool> Actualizar(Guid id, string valores)
         {
             if (id == null)
                 return false;
@@ -79,8 +79,10 @@ namespace Base.Web.Services
             var entidad = await BuscarPorId(id);
             if (entidad == null)
                 return false;
+            
+            JsonConvert.PopulateObject(valores, entidad);
 
-            _context.Entry(entidad).CurrentValues.SetValues(dto);
+            //_context.Entry(entidad).CurrentValues.SetValues(dto);
             await _context.SaveChangesAsync("Henry");
 
             return true;

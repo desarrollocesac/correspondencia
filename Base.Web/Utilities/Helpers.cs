@@ -71,6 +71,7 @@ namespace Base.Web.Utilities
             var lista = new List<MenuControladorDto>() 
             { 
                 new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Sistemas"},
+                new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Usuarios"},
                 new MenuControladorDto(){Menu = "Dashboard", Controlador ="Home"}
             };
 
