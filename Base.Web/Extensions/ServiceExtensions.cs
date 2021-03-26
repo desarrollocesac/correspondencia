@@ -1,4 +1,5 @@
-﻿using Base.Web.Contracts;
+﻿using AspNetCoreHero.ToastNotification;
+using Base.Web.Contracts;
 using Base.Web.Data;
 using Base.Web.Data.Entities;
 using Base.Web.Services;
@@ -51,6 +52,11 @@ namespace Base.Web.Extensions
         {
             services.AddSingleton<IAuthorizationPolicyProvider, PermisoPolicyProvider>();
             services.AddScoped<IAuthorizationHandler, PermisoAuthorizationHandler>();
+        }
+
+        public static void ConfigureNotifications(this IServiceCollection services)
+        {
+            services.AddNotyf(config => { config.DurationInSeconds = 3; config.IsDismissable = true; config.Position = NotyfPosition.TopRight; });
         }
 
         

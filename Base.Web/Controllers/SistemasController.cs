@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using AspNetCoreHero.ToastNotification.Abstractions;
+using AutoMapper;
 using Base.Web.Contracts;
 using Base.Web.Data;
 using Base.Web.Services;
@@ -16,10 +17,14 @@ namespace Base.Web.Controllers
         private readonly SistemaService _sistemaService;
         private readonly ILoggerManager _logger;
 
-        public SistemasController(BaseContext context, ILoggerManager  logger, IMapper mapper)
+        private readonly INotyfService _notyf;
+
+        public SistemasController(BaseContext context, ILoggerManager  logger, IMapper mapper,
+            INotyfService notyf)
         {
             _sistemaService = new SistemaService(context, mapper);
             _logger = logger;
+            _notyf = notyf;
         }
 
         public IActionResult Index()
@@ -66,6 +71,10 @@ namespace Base.Web.Controllers
             {
                 _logger.LogError("La actualizacion del sistema tuvo un error.");
                 return BadRequest(MensajesValidacion.ErrorActualizar);
+            }
+            else
+            {
+                _notyf.Success("El sistema fue actualizado");
             }
 
             return Ok();    

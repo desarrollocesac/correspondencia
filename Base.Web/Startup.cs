@@ -1,3 +1,4 @@
+using AspNetCoreHero.ToastNotification.Extensions;
 using Base.Web.Contracts;
 using Base.Web.Extensions;
 using Microsoft.AspNetCore.Builder;
@@ -24,6 +25,7 @@ namespace Base.Web
         public void ConfigureServices(IServiceCollection services)
         {
             services.ConfigureLoggerService();
+            services.ConfigureNotifications();
 
             services.AddAutoMapper(typeof(Startup));
 
@@ -53,6 +55,7 @@ namespace Base.Web
                 app.UseHsts();
             }
             app.ConfigureExceptionHandler(logger);
+            app.UseNotyf();
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 
