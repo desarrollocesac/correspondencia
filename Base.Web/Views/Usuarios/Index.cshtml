@@ -1,6 +1,6 @@
 ﻿
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Usuarios";
 }
 
 <h2 class="intro-y text-lg font-medium mt-10">
@@ -33,7 +33,7 @@
     )
     .Columns(columns => {
 
-        columns.AddFor(m => m).Visible(false);
+        columns.AddFor(m => m.Id).Visible(false);
 
         columns.AddFor(m => m.UserName)
             .Caption("Nombre Usuario");
@@ -44,7 +44,17 @@
         columns.AddFor(m => m.PhoneNumber)
             .Caption("Telefono");
 
-        columns.AddFor(m => m.Estado);
+        columns.AddFor(m => m.Estado)
+            .Visible(false);
+
+        columns.Add().CellTemplate(
+            @<text>
+                @*<a href="@Url.Action("UsuarioRoles")/<%= data.Id%>">Privilegio</a>*@
+                @*<a asp-controller="UsuarioRoles" asp-action="Index" asp-route-userId="<%= data.Id%>">Privilegio</a>*@
+                <a class="btn btn-sm btn-primary" href="/UsuarioRoles/Index/<%= data.Id%>">Ver Privilegios</a>
+            </text>)
+        .Caption("Accion")
+        .Width(130);
 
         columns.Add().DataField("Password")
             .Caption("Contraseña")

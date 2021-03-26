@@ -1,15 +1,12 @@
 ﻿using Base.Web.Data.Dtos;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
-using Microsoft.AspNetCore.Routing;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 
 namespace Base.Web.Utilities
 {
-    public static class Helpers
+    public static class MenuHelpers
     {
         public static string MenuActiveClass(this IHtmlHelper htmlHelper, string menu = null, string cssClass = "side-menu--active side-menu--open")
         {
@@ -72,6 +69,7 @@ namespace Base.Web.Utilities
             { 
                 new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Sistemas"},
                 new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Usuarios"},
+                new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Roles"},
                 new MenuControladorDto(){Menu = "Dashboard", Controlador ="Home"}
             };
 

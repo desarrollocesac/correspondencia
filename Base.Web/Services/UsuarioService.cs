@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using Base.Web.Data.Dtos;
 using Base.Web.Data.Entities;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,9 +22,10 @@ namespace Base.Web.Services
             _mapper = mapper;
         }
 
-        public IEnumerable<Usuario> ListaUsuario()
+        public async Task<IEnumerable<Usuario>> ListaUsuario(string idUsuarioActual)
         {
-            var lista = _userManager.Users.OrderBy(x => x.UserName).ToList();
+            var lista = await _userManager.Users.Where(a => a.Id != idUsuarioActual)
+                .OrderBy(x => x.UserName).ToListAsync();
 
             return lista;
         }
@@ -76,5 +79,10 @@ namespace Base.Web.Services
 
             return entidad;
         }
+
+        //public async  Task<Usuario> UsuarioAutentificado()
+        //{
+        //    var usuarioActual = await _userManager.GetUserAsync(HttpContext.User);
+        //}
     }
 }

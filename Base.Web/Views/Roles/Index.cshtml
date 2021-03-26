@@ -1,0 +1,111 @@
+﻿
+@{
+    ViewData["Title"] = "Roles";
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Administracion de Roles
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            @(Html.DevExtreme().Button()
+                              .ID("add-item")
+                              .Text("Nuevo Rol")
+                              .Type(ButtonType.Success)
+                              .OnClick("nuevo")
+                              )
+
+            <br />
+            <br />
+
+            @(Html.DevExtreme().DataGrid<Base.Web.Data.Entities.RolIdentity>()
+                        .ID("gridRole")
+                            .DataSource(d => d.Mvc()
+                            .Controller("Roles")
+                            .LoadAction("VerTodo")
+                            .InsertAction("Agregar")
+                            .DeleteAction("Eliminar")
+                            .Key("Id")
+    )
+    .Columns(columns => {
+
+        columns.AddFor(m => m.Id).Visible(false);
+
+        columns.AddFor(m => m.Name)
+            .Caption("Nombre");
+
+        columns.Add().CellTemplate(
+            @<text>
+                @*<a href="@Url.Action("UsuarioRoles")/<%= data.Id%>">Privilegio</a>*@
+                @*<a asp-controller="Permisos" asp-action="Index" asp-route-rolId="<%= data.Id%>">Privilegio</a>*@
+                <a class="btn btn-sm btn-primary" href="/Permisos/Index/<%= data.Id%>">Ver Permisos</a>
+            </text>)
+            .Caption("Accion")
+            .Width(130);
+
+    })
+    .RowAlternationEnabled(true)
+    .ShowRowLines(true)
+    .Paging(p => p.PageSize(10))
+    .Pager(p => p.ShowInfo(true))
+    .FilterRow(f => f.Visible(true))
+    .RemoteOperations(true)
+    //.HeaderFilter(f => f.Visible(true))
+    //.SearchPanel(s => s
+    //    .Visible(true)
+    //    .Width(250)
+    //    .Placeholder("Buscar"))
+    .ShowBorders(true)
+    .Editing(e => e
+        .Mode(GridEditMode.Popup)
+        .AllowAdding(false)
+        .AllowDeleting(true)
+        .AllowUpdating(false)
+        .Popup(p => p
+            .Title("Registrar o Editar Rol")
+            .ShowTitle(true)
+            .Width(800)
+            .Height(200)
+            .Position(pos => pos
+                .My(HorizontalAlignment.Center, VerticalAlignment.Center)
+                .At(HorizontalAlignment.Center, VerticalAlignment.Center)
+                .Of(new JS("window")
+                )
+                )
+            )
+            .Form(f => f.Items(i =>
+            {
+                i.AddSimpleFor(m => m.Name).ColSpan(2);
+            }))
+        )
+        .OnCellPrepared("icono"))
+
+            <script>
+                function icono(e) {
+                    if (e.rowType === "data" && e.column.command === "edit") {
+
+                        var $links = e.cellElement.find(".dx-link");
+
+                        $links.text("");
+
+                        $links.filter(".dx-link-edit").addClass("dx-icon-edit");
+                        $links.filter(".dx-link-delete").addClass("dx-icon-trash");
+
+                    }
+
+                }
+
+                function nuevo() {
+                    $('#gridRole').dxDataGrid("instance").addRow();
+                }
+
+            </script>
+
+
+
+        </div>
+    </div>
+</div>

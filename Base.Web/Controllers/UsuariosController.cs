@@ -14,11 +14,13 @@ namespace Base.Web.Controllers
     public class UsuariosController : Controller
     {
         private readonly UsuarioService _usuarioService;
+        private readonly UserManager<Usuario> _userManager;
         private readonly ILoggerManager _logger;
 
         public UsuariosController(UserManager<Usuario> userManager, ILoggerManager logger, IMapper mapper)
         {
             _usuarioService = new UsuarioService(userManager, mapper);
+            _userManager = userManager;
             _logger = logger;
         }
         
@@ -28,9 +30,11 @@ namespace Base.Web.Controllers
         }
 
         [HttpGet]
-        public object VerTodo(DataSourceLoadOptions loadOptions)
+        public async  Task<object> VerTodo(DataSourceLoadOptions loadOptions)
         {
-            var lista = _usuarioService.ListaUsuario();
+            var usuarioActual = await UsuarioAutentificado();
+
+            var lista = await _usuarioService.ListaUsuario(usuarioActual.Id);
 
             return DataSourceLoader.Load(lista, loadOptions);
         }
@@ -110,6 +114,13 @@ namespace Base.Web.Controllers
             }
 
             return NoContent();
+        }
+
+        private async Task<Usuario> UsuarioAutentificado()
+        {
+            var usuario = await _userManager.GetUserAsync(HttpContext.User);
+
+            return usuario;
         }
     }
 }

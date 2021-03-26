@@ -24,11 +24,16 @@ namespace Base.Web
         public void ConfigureServices(IServiceCollection services)
         {
             services.ConfigureLoggerService();
-            services.ConfigureMysqlContext(Configuration);
 
             services.AddAutoMapper(typeof(Startup));
 
+            services.ConfigurePermisos();
+            services.ConfigureMysqlContext(Configuration);
             services.ConfigureIdentity();
+
+            services.ConfigureApplicationCookie(opts => {
+                opts.LoginPath = "/Autentificacion/Login";
+            });
 
             services.AddControllersWithViews().AddJsonOptions(options => options.JsonSerializerOptions.PropertyNamingPolicy = null);
         }
@@ -60,7 +65,7 @@ namespace Base.Web
             {
                 endpoints.MapControllerRoute(
                     name: "default",
-                    pattern: "{controller=Home}/{action=Index}/{id?}");
+                    pattern: "{controller=Autentificacion}/{action=Login}/{id?}");
             });
         }
     }

@@ -1,4 +1,8 @@
-﻿
+﻿@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+@using Base.Web.Utilities
+
+
 @{
     ViewData["Title"] = "Sistema";
 }
@@ -108,6 +112,25 @@
 
             </script>
 
+            @*@if ((AuthorizationService.AuthorizeAsync(User, Permisos.Sistema.Crear)).Result.Succeeded)
+            {
+                <button class="btn btn-success">Crear</button>
+            }
+
+            @if ((AuthorizationService.AuthorizeAsync(User, Permisos.Sistema.Editar)).Result.Succeeded)
+            {
+                <button class="btn btn-warning">Editar</button>
+            }
+
+            @if ((AuthorizationService.AuthorizeAsync(User, Permisos.Sistema.Eliminar)).Result.Succeeded)
+            {
+                <button class="btn btn-danger">Eliminar</button>
+            }
+
+            @if ((AuthorizationService.AuthorizeAsync(User, Permisos.Sistema.Ver)).Result.Succeeded)
+            {
+                <button class="btn btn-info">Ver</button>
+            }*@
 
 
         </div>
