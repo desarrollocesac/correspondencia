@@ -1,0 +1,87 @@
+﻿
+@{
+    ViewData["Title"] = "Dependencias";
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Administración de Dependencias
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            @(Html.DevExtreme().Button()
+                              .ID("add-item")
+                              .Text("Nueva Dependencia")
+                              .Type(ButtonType.Success)
+                              .OnClick("nuevaDependencia")
+                              )
+
+            <br />
+            <br />
+
+            @(Html.DevExtreme().DataGrid<Base.Web.Data.Entities.Dependencia>()
+                        .ID("gridDependencia")
+                            .DataSource(d => d.Mvc()
+                            .Controller("Dependencias")
+                            .LoadAction("VerTodo")
+                            .InsertAction("Agregar")
+                            .UpdateAction("Actualizar")
+                            .DeleteAction("Eliminar")
+                            .Key("Id")
+    )
+    .Columns(columns => {
+
+        columns.AddFor(m => m.Id).Visible(false);
+
+        columns.AddFor(m => m.Nombre);
+
+        columns.AddFor(m => m.Estado)
+            .Caption("Activo")
+            .Width(100);
+
+    })
+    .RowAlternationEnabled(true)
+    .ShowRowLines(true)
+    .Paging(p => p.PageSize(10))
+    .Pager(p => p.ShowInfo(true))
+    .FilterRow(f => f.Visible(true))
+    .RemoteOperations(true)
+    //.HeaderFilter(f => f.Visible(true))
+    //.SearchPanel(s => s
+    //    .Visible(true)
+    //    .Width(250)
+    //    .Placeholder("Buscar"))
+    .ShowBorders(true)
+    .Editing(e => e
+        .Mode(GridEditMode.Popup)
+        .AllowAdding(false)
+        .AllowDeleting(true)
+        .AllowUpdating(true)
+        .Popup(p => p
+            .Title("Registrar o Editar Dependencia")
+            .ShowTitle(true)
+            .Width(800)
+            .Height(250)
+            .Position(pos => pos
+                .My(HorizontalAlignment.Center, VerticalAlignment.Center)
+                .At(HorizontalAlignment.Center, VerticalAlignment.Center)
+                .Of(new JS("window")
+                )
+                )
+            )
+            .Form(f => f.Items(i =>
+            {
+                i.AddSimpleFor(m => m.Nombre).ColSpan(2);
+                i.AddSimpleFor(m => m.Estado);
+            }))
+        )
+        .OnCellPrepared("icono"))
+
+
+        </div>
+    </div>
+</div>
+<script src="~/js/estiloDataGrid.js"></script>
+

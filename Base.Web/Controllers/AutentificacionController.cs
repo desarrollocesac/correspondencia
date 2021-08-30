@@ -49,7 +49,7 @@ namespace Base.Web.Controllers
                         .PasswordSignInAsync(usuario, loginDto.Contrasenia, false, false);
 
                     if (resultado.Succeeded)
-                        return Redirect(loginDto.ReturnUrl ?? "/Home/Index");
+                        return Redirect(loginDto.ReturnUrl ?? "/Documentos/Index");
                 }
 
                 ModelState.AddModelError(nameof(loginDto.NombreUsuario), "El nombre de usuario o la contraseña es incorrecto.");

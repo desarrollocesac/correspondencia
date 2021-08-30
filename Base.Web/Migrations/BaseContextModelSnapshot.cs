@@ -57,6 +57,67 @@ namespace Base.Web.Migrations
                     b.ToTable("Auditorias");
                 });
 
+            modelBuilder.Entity("Base.Web.Data.Entities.Dependencia", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<bool>("Estado")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("varchar(200) CHARACTER SET utf8mb4")
+                        .HasMaxLength(200);
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Dependencias");
+                });
+
+            modelBuilder.Entity("Base.Web.Data.Entities.Documento", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Anexo")
+                        .HasColumnType("varchar(400) CHARACTER SET utf8mb4")
+                        .HasMaxLength(400);
+
+                    b.Property<string>("Asunto")
+                        .HasColumnType("varchar(350) CHARACTER SET utf8mb4")
+                        .HasMaxLength(350);
+
+                    b.Property<bool>("Estado")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("FechaAnexo")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("FechaDocumento")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Notas")
+                        .HasColumnType("varchar(400) CHARACTER SET utf8mb4")
+                        .HasMaxLength(400);
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Observacion")
+                        .HasColumnType("varchar(500) CHARACTER SET utf8mb4")
+                        .HasMaxLength(500);
+
+                    b.Property<Guid>("RemitenteId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Documentos");
+                });
+
             modelBuilder.Entity("Base.Web.Data.Entities.Sistema", b =>
                 {
                     b.Property<Guid>("Id")
@@ -89,6 +150,25 @@ namespace Base.Web.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Sistema");
+                });
+
+            modelBuilder.Entity("Base.Web.Data.Entities.TipoDocumento", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<bool>("Estado")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("varchar(100) CHARACTER SET utf8mb4")
+                        .HasMaxLength(100);
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TipoDocumentos");
                 });
 
             modelBuilder.Entity("Base.Web.Data.Entities.Usuario", b =>

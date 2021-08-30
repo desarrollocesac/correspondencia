@@ -2,29 +2,35 @@
 <nav class="side-nav">
     <a href="" class="intro-x flex items-center pl-5 pt-4">
         <img alt="Logo del proyecto" class="w-6" src="~/images/logo.svg">
-        <span class="hidden xl:block text-white text-lg ml-3"> Sis<span class="font-medium">- PRO</span> </span>
+        <span class="hidden xl:block text-white text-lg ml-3"> SGD<span class="font-medium">- CESAC</span> </span>
     </a>
     <div class="side-nav__devider my-6"></div>
     <ul>
         <li>
-            <a href="javascript:;" class="side-menu @Html.MenuActiveClass("Dashboard")">
+            <a href="javascript:;" class="side-menu @Html.MenuActiveClass("Documentos")">
                 <div class="side-menu__icon"> <i data-feather="home"></i> </div>
                 <div class="side-menu__title">
-                    Tablero Gestion
+                    Documentos
                     <div class="side-menu__sub-icon"> <i data-feather="chevron-down"></i> </div>
                 </div>
             </a>
-            <ul class="@Html.OpenMenuClass("Dashboard")">
+            <ul class="@Html.OpenMenuClass("Documentos")">
                 <li>
-                    <a href="@Url.Action("Index","Home")" class="side-menu @Html.ActiveClass("Home","Index")">
+                    <a href="@Url.Action("Index","Documentos")" class="side-menu @Html.ActiveClass("Documentos","Index")">
                         <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
-                        <div class="side-menu__title"> Inicio</div>
+                        <div class="side-menu__title"> Asiento</div>
                     </a>
                 </li>
                 <li>
-                    <a href="@Url.Action("Privacy","Home")" class="side-menu @Html.ActiveClass("Home","Privacy")">
+                    <a href="@Url.Action("Index","TipoDocumentos")" class="side-menu @Html.ActiveClass("TipoDocumentos","Index")">
                         <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
-                        <div class="side-menu__title"> Login</div>
+                        <div class="side-menu__title"> Tipo Document.</div>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index","Dependencias")" class="side-menu @Html.ActiveClass("Dependencias","Index")">
+                        <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
+                        <div class="side-menu__title"> Remitente</div>
                     </a>
                 </li>
             </ul>
@@ -39,24 +45,24 @@
                 </div>
             </a>
             <ul class="@Html.OpenMenuClass("Configuracion")">
-                <li>
+                @*<li>
                     <a href="@Url.Action("Index","Sistemas")" class="side-menu @Html.ActiveClass("Sistemas","Index")">
                         <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
                         <div class="side-menu__title"> Sistema </div>
                     </a>
-                </li>
+                </li>*@
                 <li>
                     <a href="@Url.Action("Index","Usuarios")" class="side-menu @Html.ActiveClass("Usuarios","Index")">
                         <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
                         <div class="side-menu__title"> Usuarios </div>
                     </a>
                 </li>
-                <li>
+                @*<li>
                     <a href="@Url.Action("Index","Roles")" class="side-menu @Html.ActiveClass("Roles","Index")">
                         <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
                         <div class="side-menu__title"> Privilegios </div>
                     </a>
-                </li>
+                </li>*@
             </ul>
         </li>
         <li>

@@ -70,7 +70,14 @@ namespace Base.Web.Utilities
                 new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Sistemas"},
                 new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Usuarios"},
                 new MenuControladorDto(){ Menu = "Configuracion", Controlador = "Roles"},
-                new MenuControladorDto(){Menu = "Dashboard", Controlador ="Home"}
+                
+                new MenuControladorDto(){Menu = "Dashboard", Controlador ="Home"},
+
+                new MenuControladorDto(){Menu = "Documentos", Controlador ="TipoDocumentos"},
+                new MenuControladorDto(){Menu = "Documentos", Controlador ="Dependencias"},
+                new MenuControladorDto(){Menu = "Documentos", Controlador ="Documentos"}
+
+
             };
 
             return lista;

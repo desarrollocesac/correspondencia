@@ -1,0 +1,153 @@
+﻿
+@{
+    ViewData["Title"] = "Documentos";
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Administración de Documentos
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            @(Html.DevExtreme().Button()
+                              .ID("add-item")
+                              .Text("Agregar Documento")
+                              .Type(ButtonType.Success)
+                              .OnClick("nuevoDocumento")
+                              )
+
+            <br />
+            <br />
+
+            @(Html.DevExtreme().DataGrid<Base.Web.Data.Entities.Documento>()
+                        .ID("gridDocumento")
+                            .DataSource(d => d.Mvc()
+                            .Controller("Documentos")
+                            .LoadAction("VerTodo")
+                            .InsertAction("Agregar")
+                            .UpdateAction("Actualizar")
+                            .DeleteAction("Eliminar")
+                            .Key("Id")
+    )
+    .Columns(columns => {
+
+        columns.AddFor(m => m.Id).Visible(false);
+
+        columns.AddFor(m => m.Numero)
+            .Caption("#")
+            .Width(60);
+
+        columns.AddFor(m => m.Asunto);
+
+        columns.AddFor(m => m.Anexo);
+
+        columns.Add()
+            .Caption("Fechas")
+            .Columns(c =>
+            {
+                c.AddFor(m => m.FechaDocumento)
+                    .Caption("Documento")
+                    .Width(90);
+
+                c.AddFor(m => m.FechaAnexo)
+                    .Caption("Anexo")
+                    .Width(90);
+            });
+
+        columns.AddFor(m => m.RemitenteId)
+            .Caption("Remitente")
+            .Lookup(l => l
+                .DataSource(d => d.Mvc().Controller("Dependencias")
+                    .LoadAction("VerTodo").Key("Id"))
+                .DisplayExpr("Nombre")
+                .ValueExpr("Id"));
+
+        columns.AddFor(m => m.Observacion)
+            .Width(100);
+
+        columns.AddFor(m => m.Notas)
+            .Width(100);
+
+        columns.AddFor(m => m.Estado)
+            .Visible(false)
+            .Caption("Activo")
+            .Width(100);
+
+        columns.AddFor(m => m.TipoDocumentoId)
+            .Caption("Tipo")
+            .Visible(false)
+            .Lookup(l => l
+                .DataSource(d => d.Mvc().Controller("TipoDocumentos").LoadAction("VerTodo").Key("Id"))
+                .DisplayExpr("Nombre")
+                .ValueExpr("Id"));
+
+        columns.AddFor(m => m.RemitenteAnexoId)
+        .Visible(false)
+            .Caption("Remitente")
+            .Lookup(l => l
+                .DataSource(d => d.Mvc().Controller("Dependencias")
+                    .LoadAction("VerTodo").Key("Id"))
+                .DisplayExpr("Nombre")
+                .ValueExpr("Id"));
+
+    })
+    .RowAlternationEnabled(true)
+    .ShowRowLines(true)
+    .Paging(p => p.PageSize(10))
+    .Pager(p => p.ShowInfo(true))
+    .FilterRow(f => f.Visible(true))
+    .RemoteOperations(true)
+    //.HeaderFilter(f => f.Visible(true))
+    .SearchPanel(s => s
+        .Visible(true)
+        .Width(250)
+        .Placeholder("Buscar"))
+    .ShowBorders(true)
+    .Editing(e => e
+        .Mode(GridEditMode.Popup)
+        .AllowAdding(false)
+        .AllowDeleting(true)
+        .AllowUpdating(true)
+        .Popup(p => p
+            .Title("Registrar o Editar Documento")
+            .ShowTitle(true)
+            .Width(800)
+            .Height(500)
+            .Position(pos => pos
+                .My(HorizontalAlignment.Center, VerticalAlignment.Center)
+                .At(HorizontalAlignment.Center, VerticalAlignment.Center)
+                .Of(new JS("window")
+                )
+                )
+            )
+            .Form(f => f.Items(i =>
+            {
+                i.AddSimpleFor(m => m.TipoDocumentoId)
+                    .Label(l => l.Text("Tipo Doc. "));
+                i.AddSimpleFor(m => m.Numero)
+                    .Label(l => l.Text("Numero"));
+                i.AddSimpleFor(m => m.FechaDocumento)
+                    .Label(l => l.Text("Fecha Documento"));
+                i.AddSimpleFor(m => m.RemitenteId);
+                i.AddSimpleFor(m => m.Asunto).ColSpan(2);
+                i.AddSimpleFor(m => m.Anexo).ColSpan(2);
+                i.AddSimpleFor(m => m.FechaAnexo)
+                    .Label(l => l.Text("Fecha Anexo"));
+                i.AddSimpleFor(m => m.RemitenteAnexoId)
+                    .Label(l => l.Text("Remitente Anexo"));
+                i.AddSimpleFor(m => m.Observacion)
+                    .Editor(e => e.TextArea().Height(100));
+                i.AddSimpleFor(m => m.Notas)
+                    .Editor(e => e.TextArea().Height(100));
+            }))
+        )
+        .OnCellPrepared("icono"))
+
+
+        </div>
+    </div>
+</div>
+<script src="~/js/estiloDataGrid.js"></script>
+

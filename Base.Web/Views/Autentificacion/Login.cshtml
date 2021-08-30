@@ -1,78 +1,75 @@
-﻿@model Base.Web.Data.Dtos.LoginDto
+﻿@using Base.Web.Data.Dtos
+@model LoginDto
 
 @{
     Layout = null;
+
 }
 
 <!DOCTYPE html>
-
-<html lang="en" class="light">
-<!-- BEGIN: Head -->
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <link href="dist/images/logo.svg" rel="shortcut icon">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    <meta name="author" content="">
-    <title>Acceso</title>
-    <!-- BEGIN: CSS Assets-->
-    <link rel="stylesheet" href="~/css/app.css" />
-    <!-- END: CSS Assets-->
+    <meta name="author" content="Henry Pimentel">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>SGD</title>
+    <link href="~/login/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/login/login.css" rel="stylesheet" />
 </head>
-<!-- END: Head -->
-<body class="login">
-    <div class="container sm:px-10">
-        <div class="block xl:grid grid-cols-2 gap-4">
-            <!-- BEGIN: Login Info -->
-            <div class="hidden xl:flex flex-col min-h-screen">
-                <a href="" class="-intro-x flex items-center pt-5">
-                    <img alt="Logo" class="w-6" src="~/images/logo.svg">
-                    <span class="text-white text-lg ml-3"> Sis<span class="font-medium">- PRO</span> </span>
-                </a>
-                <div class="my-auto">
-                    <img alt="Ilustracion" class="-intro-x w-1/2 -mt-16" src="~/images/illustration.svg">
-                    <div class="-intro-x text-white font-medium text-4xl leading-tight mt-10">
-                        Sistema de Gestion
-                        <br>
-                        y Control Academico
+
+<body class="my-login-page">
+    <section class="h-100">
+        <div class="container h-100">
+            <div class="row justify-content-md-center h-100">
+                <div class="card-wrapper">
+                    <div class="brand">
+                        <img src="~/images/18309eb1-51f7-42a2-b593-d18b7465c6c4_logo_CESAC.png" />
                     </div>
-                    <div class="-intro-x mt-5 text-lg text-white text-opacity-70 dark:text-gray-500">Una administracion completa de su institucion educativa.</div>
+                    <div class="card fat">
+                        <div class="card-body">
+                            <h4 class="card-title text-center">Sistema Gestión Documento</h4>
+                            <form asp-action="Login" method="post">
+                                <div class="form-group">
+                                    <label for="NombreUsuario">Nombre Usuario</label>
+                                    <input type="text" class="form-control" name="NombreUsuario" value="" required autofocus>
+                                    <div class="invalid-feedback">
+                                        Nombre de Usuario es oblogatorio.
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="Contrasenia">
+                                        Contraseña
+                                        <a href="@Url.Action("RecuperarContrasenia")" class="float-right">
+                                            ¿Has olvidado tu contraseña?
+                                        </a>
+                                    </label>
+                                    <input type="password" class="form-control" name="Contrasenia" required>
+                                    <div class="invalid-feedback">
+                                        Contraseña es obligatoria.
+                                    </div>
+                                </div>
+
+                                <div class="form-group m-0">
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        Entrar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="footer">
+                        Copyright &copy; @DateTime.Today.Year &mdash; SGD
+                    </div>
                 </div>
             </div>
-            <!-- END: Login Info -->
-            <!-- BEGIN: Login Form -->
-            <div class="h-screen xl:h-auto flex py-5 xl:py-0 my-10 xl:my-0">
-                <div class="my-auto mx-auto xl:ml-20 bg-white dark:bg-dark-1 xl:bg-transparent px-5 sm:px-8 py-8 xl:p-0 rounded-md shadow-md xl:shadow-none w-full sm:w-3/4 lg:w-2/4 xl:w-auto">
-                    <h2 class="intro-x font-bold text-2xl xl:text-3xl text-center xl:text-left">
-                        Acceso
-                    </h2>
-                    <form asp-action="Login" method="post">
-                        <div class="intro-x mt-2 text-gray-500 xl:hidden text-center">A few more clicks to sign in to your account. Manage all your e-commerce accounts in one place</div>
-                        <div class="intro-x mt-8">
-                            <input type="hidden" asp-for="ReturnUrl" />
-                            <input name="NombreUsuario" type="text" class="intro-x login__input form-control py-3 px-4 border-gray-300 block" placeholder="Nombre de Usuario">
-                            <input name="Contrasenia" type="password" class="intro-x login__input form-control py-3 px-4 border-gray-300 block mt-4" placeholder="Contraseña">
-                        </div>
-                        <div class="intro-x flex text-gray-700 dark:text-gray-600 text-xs sm:text-sm mt-4">
-                            <div class="flex items-center mr-auto">
-                                <input id="remember-me" type="checkbox" class="form-check-input border mr-2">
-                                <label class="cursor-pointer select-none" for="remember-me">Recuérdame</label>
-                            </div>
-                            <a href="">¿Has olvidado tu contraseña?</a>
-                        </div>
-                        <div class="intro-x mt-5 xl:mt-8 text-center xl:text-left">
-                            <button type="submit" class="btn btn-primary py-3 px-4 w-full xl:w-32 xl:mr-3 align-top">Entrar</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <!-- END: Login Form -->
         </div>
-    </div>
-    
-    <!-- BEGIN: JS Assets-->
-    <script src="~/js/app.js"></script>
-    <!-- END: JS Assets-->
+    </section>
+
+
+    <script src="~/login/jquery-3.3.1.slim.min.js"></script>
+    <script src="~/login/popper.min.js"></script>
+    <script src="~/login/bootstrap.min.js"></script>
+    <script src="~/login/login.js"></script>
 </body>
 </html>

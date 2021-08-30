@@ -58,6 +58,8 @@
     <script src="~/js/devextreme/aspnet/dx.aspnet.mvc.js"></script>
     <script src="~/js/devextreme/aspnet/dx.aspnet.data.js"></script>
 
+    <script src="~/js/devextreme/localization/dx.messages.es.js"></script>
+
 </head>
 <body class="main">
     <!-- INICIO: MENU MOBILE -->
@@ -79,6 +81,11 @@
         </div>
         <!-- END: Content -->
     </div>
+
+    <script>
+        DevExpress.localization.locale("es");
+    </script>
+
     <!-- BEGIN: JS Assets-->
     @await Component.InvokeAsync("Notyf")
     <script src="~/js/app.js"></script>
