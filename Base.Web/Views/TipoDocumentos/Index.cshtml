@@ -35,7 +35,8 @@
 
         columns.AddFor(m => m.Id).Visible(false);
 
-        columns.AddFor(m => m.Nombre);
+        columns.AddFor(m => m.Nombre)
+            .SortOrder(SortOrder.Asc);
 
         columns.AddFor(m => m.Estado)
             .Caption("Activo")

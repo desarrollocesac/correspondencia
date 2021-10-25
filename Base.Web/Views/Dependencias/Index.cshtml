@@ -29,8 +29,9 @@
                             .InsertAction("Agregar")
                             .UpdateAction("Actualizar")
                             .DeleteAction("Eliminar")
-                            .Key("Id")
-    )
+                            .Key("Id"))
+                            .DataSourceOptions(x => x
+                                .Sort(x => x.AddSorting("Nombre")))
     .Columns(columns => {
 
         columns.AddFor(m => m.Id).Visible(false);

@@ -9,14 +9,15 @@ namespace Base.Web.Data.Entities
     {
         [Key]
         public Guid Id { get; set; }
-        public int Numero { get; set; }
+        [MaxLength(50)]
+        public string Numero { get; set; }
         [MaxLength(350)]
         public string Asunto { get; set; }
         public DateTime? FechaDocumento { get; set; }
         public Guid RemitenteId { get; set; }
         [MaxLength(400)]
         public string Anexo { get; set; }
-        public Guid RemitenteAnexoId { get; set; }
+        public Guid? RemitenteAnexoId { get; set; }
         public DateTime? FechaAnexo { get; set; }
         [MaxLength(500)]
         public string Observacion { get; set; }

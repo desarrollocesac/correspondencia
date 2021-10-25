@@ -38,7 +38,7 @@ namespace Base.Web.Controllers
         {
             var lista = await _context.DependenciaSet
                             .AsNoTracking()
-                            .OrderBy(x => x.Nombre)
+                            .OrderByDescending(x => x.Nombre)
                             .ToListAsync();
 
             return DataSourceLoader.Load(lista, loadOptions);

@@ -38,3 +38,7 @@ function nuevaDependencia() {
 function nuevoDocumento() {
     $('#gridDocumento').dxDataGrid("instance").addRow();
 }
+
+function nuevoHistorial() {
+    $('#gridHistorial').dxDataGrid("instance").addRow();
+}

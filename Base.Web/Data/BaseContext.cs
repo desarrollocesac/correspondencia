@@ -23,5 +23,6 @@ namespace Base.Web.Data
         public DbSet<TipoDocumento> TipoDocumentoSet { get; set; }
         public DbSet<Dependencia> DependenciaSet { get; set; }
         public DbSet<Documento> DocumentoSet { get; set; }
+        public DbSet<HistorialDocumento> HistorialDocumentoSet { get; set; }
     }
 }
