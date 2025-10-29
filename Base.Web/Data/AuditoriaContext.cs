@@ -19,7 +19,7 @@ namespace Base.Web.Data
 
         public virtual async Task<int> SaveChangesAsync(string usuarioId = null)
         {
-            AntesGuardar(usuarioId);
+            //AntesGuardar(usuarioId);
             var resultado = await base.SaveChangesAsync();
 
             return resultado;

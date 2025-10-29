@@ -49,7 +49,7 @@ namespace Base.Web.Controllers
                         .PasswordSignInAsync(usuario, loginDto.Contrasenia, false, false);
 
                     if (resultado.Succeeded)
-                        return Redirect(loginDto.ReturnUrl ?? "/Documentos/Index");
+                        return RedirectToAction("Index", "Documentos");
                 }
 
                 ModelState.AddModelError(nameof(loginDto.NombreUsuario), "El nombre de usuario o la contraseña es incorrecto.");
@@ -58,10 +58,12 @@ namespace Base.Web.Controllers
             return View(loginDto);
         }
 
-        public async Task<IActionResult> Logout()
+        public IActionResult Logout()
         {
-            await _signInManager.SignOutAsync();
-            return RedirectToAction("Login");
+            //await _signInManager.SignOutAsync();
+            //return RedirectToAction("Login");
+
+            return SignOut("Cookies", "oidc");
         }
 
     }

@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" class="light">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href="~/images/logo.svg" rel="shortcut icon">
+    <title>@ViewData["Title"] - Base.Web</title>
+    <link rel="stylesheet" href="~/css/app.css" />
+
+    <link href="~/css/devextreme/dx.common.css" rel="stylesheet" />
+    <link href="~/css/devextreme/dx.light.css" rel="stylesheet" />
+
+    <script src="~/js/devextreme/jquery.js"></script>
+    <script src="~/js/devextreme/dx.all.js"></script>
+
+    <script src="~/js/devextreme/aspnet/dx.aspnet.mvc.js"></script>
+    <script src="~/js/devextreme/aspnet/dx.aspnet.data.js"></script>
+
+    <script src="~/js/devextreme/localization/dx.messages.es.js"></script>
+
+    <link rel="stylesheet" href="~/plantilla/lib/bootstrap-5/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/plantilla/css/style.css" />
+
+</head>
+<body class="d-flex justify-content-stretch flex-column">
+
+    <partial name="_CabeceraPga" />
+
+    <main class="" style="flex-grow: 1; display: flex; align-items: stretch">
+        <div class="d-flex flex-column flex-md-row align-items-stretch" style="flex-grow: 1">
+
+            <partial name="_LateralPga" />
+
+            <div class="container-content">
+                <section>@RenderBody()</section>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        DevExpress.localization.locale("es");
+    </script>
+
+    <!-- BEGIN: JS Assets-->
+    @await Component.InvokeAsync("Notyf")
+    <!-- END: JS Assets-->
+
+    <script src="~/plantilla/lib/bootstrap-5/js/bootstrap.min.js"></script>
+    <script>
+        var links = document.querySelectorAll(".link-sidebar");
+
+        links.forEach((link) => {
+            link.addEventListener("click", (e) => {
+                link.classList.add("active");
+                //   e.preventDefault();
+                links.forEach((otherLink) => {
+                    if (otherLink !== link) {
+                        otherLink.classList.remove("active");
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

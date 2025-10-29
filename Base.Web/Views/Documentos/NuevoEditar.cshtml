@@ -1,0 +1,198 @@
+﻿@model Base.Web.Data.Entities.Documento
+
+@{
+    ViewData["Title"] = "Nuevo Editar";
+}
+
+<h2 class="intro-y text-lg font-medium mt-10">
+    Agregar o Editar un Documento
+</h2>
+
+<div class="grid grid-cols-12 mt-5">
+    <div class="intro-y col-span-12">
+        <div class="intro-y box p-5">
+
+            <form asp-controller="Documentos" asp-action="Guardar" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <input type="hidden" name="EsRrHh" value="false" />
+
+                @(Html.DevExtreme().Form()
+                    .ColCount(4)
+                    .Items(items => {
+
+                        items.AddGroup()
+                            .ColSpan(4)
+                            .Caption("Datos del Documento")
+                            .ColCount(4)
+                            .Items(g => {
+
+                                g.AddSimple().DataField("")
+                                    .Label(l => l.Text("Entrada"))
+                                    .ValidationRules(x => x.AddRequired()
+                                        .Message("Fecha entrada es obligatoria."))
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().DateBoxFor(x => x.FechaEntrega))
+                                    </text>);
+
+                                g.AddSimple().DataField("")
+                                    .ColSpan(2)
+                                    .Label(l => l.Text("Tipo Doc"))
+                                    .ValidationRules(x => x.AddRequired()
+                                        .Message("Tipo Documento es Obligatorio."))
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().SelectBoxFor(m => m.TipoDocumento)
+                                                .DataSource(new[] { "Comunicación", "Memorándum", "Nota Informativa",
+                                                    "Oficio", "Tirilla" }))
+                                    </text>);
+
+                                g.AddSimple().DataField("")
+                                    .Label(l => l.Text("Numero"))
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().TextBoxFor(x => x.Numero)
+                                        )
+                                    </text>);
+
+                                g.AddSimple().DataField("")
+                                    .ColSpan(2)
+                                    .Label(l => l.Text("Fecha"))
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().DateBoxFor(x => x.FechaDocumento)
+                                        )
+                                    </text>);
+
+                                g.AddSimple().DataField("")
+                                    .ColSpan(2)
+                                    .Label(l => l.Text("Remitente"))
+                                    .ValidationRules(x => x.AddRequired()
+                                        .Message("Remitente es Obligatorio."))
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().SelectBoxFor(x => x.RemitenteId)
+                                                .SearchEnabled(true)
+                                                .DataSource(d => d.Mvc().Controller("Dependencias").LoadAction("VerTodoParaDocumentos")
+                                                    .Key("Id"))
+                                                .DisplayExpr("Nombre")
+                                                .ValueExpr("Id"))
+                                    </text>);
+
+                                g.AddSimple().DataField("")
+                                    .Label(l => l.Text("Asunto"))
+                                    .ColSpan(4)
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().TextBoxFor(x => x.Asunto)
+                                        )
+                                    </text>);
+
+                                g.AddSimple().DataField("")
+                                    .Label(l => l.Text("Doc. Ref."))
+                                    .ColSpan(4)
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().SelectBoxFor(x => x.DocumentoReferenciaId)
+                                            .DataSource(d => d.Mvc().Controller("Documentos")
+                                                .LoadAction("VerTodo").Key("Id"))
+                                            .DisplayExpr("NumeroAsunto")
+                                            .ValueExpr("Id")
+                                            .DeferRendering(true)
+                                            .SearchEnabled(true)
+                                            .MinSearchLength(1)
+                                            .ShowDataBeforeSearch(false)
+                                            )
+                                    </text>);
+
+                            });
+
+                        items.AddGroup()
+                            .ColSpan(4)
+                            .Caption("Datos del Envio")
+                            .ColCount(2)
+                            .Items(g =>
+                            {
+
+                                g.AddSimple().DataField("")
+                                    .Label(l => l.Text("Enviado"))
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().SelectBoxFor(x => x.EnviadoId)
+                                                .SearchEnabled(true)
+                                                .DataSource(d => d.Mvc().Controller("Dependencias").LoadAction("VerTodoParaDocumentos")
+                                                    .Key("Id"))
+                                                .DisplayExpr("Nombre")
+                                                .ValueExpr("Id"))
+                                    </text>);
+
+                                g.AddSimple().DataField("")
+                                    .Label(l => l.Text("Numero"))
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().TextBoxFor(x => x.NumeroEnvio)
+                                        )
+                                    </text>);
+
+                                g.AddSimple().DataField("")
+                                    .Label(l => l.Text("Fecha"))
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().DateBoxFor(x => x.FechaEnvio)
+                                        )
+                                    </text>);
+
+                                g.AddSimple().DataField("")
+                                    .Label(l => l.Text("Condición"))
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().SelectBoxFor(x => x.Condicion)
+                                                .SearchEnabled(true)
+                                                .DataSource(new[] { "Aprobado", "Desfavorable", "Desaprobado",
+                                                    "Enterado", "Estudio y Opinión", "Estudio, Opinión y Recomendación",
+                                                    "Favorable", "Fines Correspondientes", "Fines de Lugar",
+                                                    "Fines Procedentes", "Fijar Atención", "Firma", "Opinión",
+                                                    "Revisión", "Conocimiento"
+                                                }))
+                                    </text>);
+
+                                g.AddSimple().DataField("")
+                                    .Label(l => l.Text("Asunto"))
+                                    .ColSpan(2)
+                                    .Template(@<text>
+                                        @(Html.DevExtreme().TextBoxFor(x => x.AsuntoEnvio)
+                                        )
+                                    </text>);
+                            });
+
+                        items.AddGroup()
+                            .ColSpan(4)
+                            .Caption("Acuse de Recibo")
+                            .ColCount(2)
+                            .Items(g => {
+
+                                g.AddSimple().DataField("")
+                                    .Label(l => l.Text("Documento"))
+                                    .ColSpan(2)
+                                    .Template(@<text>
+
+                                        <div style="border:1px solid #d3d3d3; margin: 20px 20px 0 20px">
+                                        @(Html.DevExtreme().FileUploader()
+                                            .Name("documentoEscanedo")
+                                            .SelectButtonText("Selecionar documento escaneado")
+                                            .LabelText("")
+                                            .Accept("application/pdf")
+                                            .UploadMode(FileUploadMode.UseForm))
+                                        </div>
+
+                                    </text>);
+
+                            });
+
+                        items.AddButton()
+                            .HorizontalAlignment(HorizontalAlignment.Left)
+                            .ButtonOptions(x => x.Text("Guardar")
+                                .Type(ButtonType.Success)
+                                .UseSubmitBehavior(true));
+
+                    })
+
+                )
+
+
+            </form>
+
+
+        </div>
+    </div>
+</div>
+

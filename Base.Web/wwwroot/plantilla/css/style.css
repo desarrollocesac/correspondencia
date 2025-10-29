@@ -1,0 +1,143 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(to top, #6db2dc, #c5e2f0);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.link {
+    text-decoration: none;
+    color: white;
+}
+
+main {
+    width: 100%;
+    background: #00527a;
+    border-radius: 20px;
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+    /* margin-top: 20px; */
+    height: 100%;
+}
+
+.img-main {
+    position: absolute;
+    bottom: 7px;
+    right: 7px;
+}
+
+.img-main img {
+    width: 120px;
+}
+
+header {
+    width: 100%;
+    /* max-width: 1200px; */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.navbar-brand > img:first-of-type {
+    width: 60px;
+}
+
+.navbar-brand > img:nth-child(2) {
+    width: 220px;
+}
+
+.underline {
+    text-decoration: underline;
+}
+
+.navbar-icon {
+    width: 30px;
+}
+
+ul {
+    list-style: none;
+    color: white;
+}
+
+.img-soporte-sidebar img {
+    width: 120px;
+}
+
+.container-aside {
+    width: 100%;
+    max-width: 200px;
+}
+
+.imgs-footer-sidebar {
+    text-align: center;
+}
+
+    .imgs-footer-sidebar img {
+        width: 120px;
+    }
+
+.nav-sidebar ul li a {
+    display: block;
+    max-width: 150px;
+    margin-left: auto;
+    padding: 7px;
+    border-radius: 20px 0 0 20px;
+    transition: 0.2s all ease 0s;
+}
+
+.nav-sidebar ul li a:hover {
+    background: #1c4f7c;
+}
+
+.nav-sidebar ul li.active a {
+    background: white;
+    color: #1c4f7c;
+}
+
+.container-content {
+    width: 100%;
+}
+
+.container-content section {
+    background: white;
+    border-radius: 20px;
+    height: 100%;
+}
+
+@media (max-width: 991.98px) {
+    .nav-item {
+        border: none !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .container-content section {
+        height: 500px;
+    }
+
+    .container-aside {
+        width: 100%;
+        max-width: none;
+    }
+
+    .imgs-footer-sidebar img {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .nav-sidebar ul li a {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+        border-radius: 20px;
+    }
+
+    ul {
+        padding: 0;
+    }
+}

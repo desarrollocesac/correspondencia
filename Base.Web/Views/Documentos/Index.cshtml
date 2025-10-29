@@ -3,110 +3,124 @@
     ViewData["Title"] = "Documentos";
 }
 
-<h2 class="intro-y text-lg font-medium mt-10">
+<h5 class="font-medium p-3">
     Administración de Documentos
-</h2>
+</h5>
 
-<div class="grid grid-cols-12 mt-5">
-    <div class="intro-y col-span-12">
-        <div class="intro-y box p-5">
+<div class="intro-y col-span-12">
+    <div class="intro-y box p-3">
 
+        @if (User.Claims.FirstOrDefault(x => x.Value == "SGAC_Asiento_Crear") != null)
+        {
             @(Html.DevExtreme().Button()
-                              .ID("add-item")
-                              .Text("Agregar Documento")
-                              .Type(ButtonType.Success)
-                              .OnClick("nuevoDocumento")
-                              )
+                      .ID("add-item")
+                      .Text("Agregar Documento")
+                      .Type(ButtonType.Success)
+                      .OnClick(@<text>
+
+                            function(){
+                                    window.location = "@Url.Action("NuevoEditar", "Documentos")";
+                                    }
+
+                        </text>)
+                      )
 
             <br />
             <br />
+        }
 
-            @(Html.DevExtreme().DataGrid<Base.Web.Data.Entities.Documento>()
+        @(Html.DevExtreme().DataGrid<Base.Web.Data.Entities.Documento>()
                         .ID("gridDocumento")
                             .DataSource(d => d.Mvc()
                             .Controller("Documentos")
                             .LoadAction("VerTodo")
-                            .InsertAction("Agregar")
-                            .UpdateAction("Actualizar")
                             .DeleteAction("Eliminar")
                             .Key("Id")
     )
     .Columns(columns => {
 
-    columns.AddFor(m => m.Id).Visible(false);
+        columns.AddFor(m => m.Id).Visible(false);
 
-    columns.AddFor(m => m.Numero)
-        .Caption("#")
-        .Width(60)
-        .AllowHiding(false);
+        columns.AddFor(m => m.Numero)
+            .Caption("#")
+            .Width(50);
 
-    columns.AddFor(m => m.Asunto)
-        .Width(155);
+        columns.AddFor(m => m.Asunto);
 
-    columns.AddFor(m => m.Anexo)
-        .Width(155);
+        columns.Add()
+            .Caption("Fechas")
+            .Columns(c =>
+            {
+                c.AddFor(m => m.FechaEntrega)
+                    .Caption("Entrada")
+                    .Width(85);
 
-    columns.Add()
-        .Caption("Fechas")
-        .Columns(c =>
-        {
-            c.AddFor(m => m.FechaDocumento)
-                .Caption("Documento")
-                .Width(90);
+                c.AddFor(m => m.FechaDocumento)
+                    .Caption("Documento")
+                    .Width(85);
 
-            c.AddFor(m => m.FechaAnexo)
-                .Caption("Anexo")
-                .Width(90);
-        });
+                c.AddFor(m => m.FechaEnvio)
+                    .Caption("Envio")
+                    .Width(90);
+            });
 
-    columns.Add()
-        .Caption("Remitentes")
-        .Columns(c =>
-        {
-            c.AddFor(m => m.RemitenteId)
-                .Caption("Documento")
-                .Width(135)
-                .Lookup(l => l
-                    .DataSource(d => d.Mvc().Controller("Dependencias")
-                .LoadAction("VerTodo").Key("Id"))
-                    .DisplayExpr("Nombre")
-                    .ValueExpr("Id"));
+        columns.Add()
+            .Caption("Remitentes")
+            .Columns(c =>
+            {
+                c.AddFor(m => m.RemitenteId)
+                    .Caption("Documento")
+                    .Width(135)
+                    .Lookup(l => l
+                        .DataSource(d => d.Mvc().Controller("Dependencias")
+                    .LoadAction("VerTodoParaDocumentos").Key("Id"))
+                        .DisplayExpr("Nombre")
+                        .ValueExpr("Id"));
 
-            c.AddFor(m => m.RemitenteAnexoId)
-                .Caption("Anexo")
-                .Width(135)
-                .Lookup(l => l
-                    .DataSource(d => d.Mvc().Controller("Dependencias")
-                .LoadAction("VerTodo").Key("Id"))
-                    .DisplayExpr("Nombre")
-                    .ValueExpr("Id"));
-        });
+                c.AddFor(m => m.EnviadoId)
+                    .Caption("Enviado")
+                    .Width(115  )
+                    .Lookup(l => l
+                        .DataSource(d => d.Mvc().Controller("Dependencias")
+                    .LoadAction("VerTodoParaDocumentos").Key("Id"))
+                        .DisplayExpr("Nombre")
+                        .ValueExpr("Id"));
+            });
 
-    columns.Add()
-        .Type(GridCommandColumnType.Buttons)
-        .Width(100)
-        .Buttons(b => {
-            b.Add()
-                .Hint("Historial del Documento")
-                .Icon("doc")
-                .OnClick("historial");
+        columns.AddFor(m => m.Condicion)
+                .Caption("Condición")
+                .Width(100);
 
-            b.Add().Name(GridColumnButtonName.Edit);
+        columns.Add()
+            .Type(GridCommandColumnType.Buttons)
+            .Width(115)
+            .Buttons(b => {
 
-            b.Add().Name(GridColumnButtonName.Delete);
+                //b.Add()
+                //    .Hint("Historial del Documento")
+                //    .Icon("columnfield")
+                //    .OnClick("historial");
 
-        });
+                b.Add()
+                   .Hint("Descargar Acuse Recibo")
+                   .Icon("download")
+                   .OnClick("descargar");
 
-    @*columns.Add().CellTemplate(
-            @<text>
-            <a class="btn btn-sm btn-primary" href="@Url.Action("Index", "HistorialDocumentos")/<%= data.Id%>">Historial</a>
-            </text>
-            ).Width(100);*@
+                b.Add()
+                    .Hint("Editar Documento")
+                    .Icon("edit")
+                    .OnClick("editar");
+
+                b.Add().Name(GridColumnButtonName.Delete);
+
+            });
 
         columns.AddFor(m => m.Observacion)
+            .Visible(false)
             .Width(100);
 
         columns.AddFor(m => m.Notas)
+            .Visible(false)
             .Width(100);
 
         columns.AddFor(m => m.Estado)
@@ -118,7 +132,7 @@
             .Caption("Tipo")
             .Visible(false)
             .Lookup(l => l
-                .DataSource(d => d.Mvc().Controller("TipoDocumentos").LoadAction("VerTodo").Key("Id"))
+                .DataSource(d => d.Mvc().Controller("TipoDocumentos").LoadAction("VerTodoParaDocumentos").Key("Id"))
                 .DisplayExpr("Nombre")
                 .ValueExpr("Id"));
 
@@ -127,17 +141,17 @@
             .Caption("Remitente")
             .Lookup(l => l
                 .DataSource(d => d.Mvc().Controller("Dependencias")
-                    .LoadAction("VerTodo").Key("Id"))
+                    .LoadAction("VerTodoParaDocumentos").Key("Id"))
                 .DataSourceOptions(x => x
                     .Sort("Nombre"))
                 .DisplayExpr("Nombre")
                 .ValueExpr("Id"));
 
-
+        columns.AddFor(m => m.DocumentoReferenciaId)
+            .Visible(false);
 
     })
     .RowAlternationEnabled(true)
-    .ColumnHidingEnabled(true)
     .ShowRowLines(true)
     .Paging(p => p.PageSize(10))
     .Pager(p => p.ShowInfo(true))
@@ -153,53 +167,26 @@
         .Mode(GridEditMode.Popup)
         .AllowAdding(false)
         .AllowDeleting(true)
-        .AllowUpdating(true)
-        .Popup(p => p
-            .Title("Registrar o Editar Documento")
-            .ShowTitle(true)
-            .Width(900)
-            .Height(500)
-            .Position(pos => pos
-                .My(HorizontalAlignment.Center, VerticalAlignment.Center)
-                .At(HorizontalAlignment.Center, VerticalAlignment.Center)
-                .Of(new JS("window")
-                )
-                )
-            )
-            .Form(f => f.Items(i =>
-            {
-                i.AddSimpleFor(m => m.TipoDocumentoId)
-                    .Label(l => l.Text("Tipo Doc. "));
-                i.AddSimpleFor(m => m.Numero)
-                    .Label(l => l.Text("Numero"));
-                i.AddSimpleFor(m => m.FechaDocumento)
-                    .Label(l => l.Text("Fecha Documento"));
-                i.AddSimpleFor(m => m.RemitenteId)
-                    .Label(l => l.Text("Remitente Doc."))
-                    .IsRequired(false);
-                i.AddSimpleFor(m => m.Asunto).ColSpan(2);
-                i.AddSimpleFor(m => m.Anexo).ColSpan(2);
-                i.AddSimpleFor(m => m.FechaAnexo)
-                    .Label(l => l.Text("Fecha Anexo"));
-                i.AddSimpleFor(m => m.RemitenteAnexoId)
-                    .Label(l => l.Text("Remitente Anexo"))
-                    .IsRequired(false);
-                i.AddSimpleFor(m => m.Observacion)
-                    .Editor(e => e.TextArea().Height(100));
-                i.AddSimpleFor(m => m.Notas)
-                    .Editor(e => e.TextArea().Height(100));
-            }))
-        )
+        .AllowUpdating(false))
         .OnCellPrepared("icono"))
 
 
-        </div>
     </div>
 </div>
 <script src="~/js/estiloDataGrid.js"></script>
 <script>
-    function historial(e) {
-        window.location = "/HistorialDocumentos/Index/" + e.row.data.Id;
+    //function historial(e) {
+    //    let url = "../Documentos/Historial/" + e.row.data.DocumentoReferenciaId;
+    //    window.open(url, '_blank');
+    //}
+
+    function editar(e) {
+        window.location = "../Documentos/NuevoEditar/" + e.row.data.Id;
+    }
+
+    function descargar(e) {
+        let url = "../Documentos/DescargarDocumento/" + e.row.data.Id;
+        window.open(url, '_blank');
     }
 
 </script>

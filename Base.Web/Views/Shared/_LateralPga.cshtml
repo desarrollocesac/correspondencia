@@ -1,0 +1,45 @@
+﻿@using Base.Web.Utilities;
+<div class="container-aside">
+    <aside class="aside d-flex flex-column h-100 pt-4">
+        <figure class="img-soporte-sidebar text-center">
+            <img src="~/plantilla/images/SGDS.png" alt="" />
+        </figure>
+        <nav class="nav-sidebar mb-auto mt-5">
+
+            @if (User.Identity.IsAuthenticated)
+            {
+<ul>
+                    @if (User.IsInRole("SGAC_Asiento"))
+                    {
+                        <li class="text-end link-sidebar @Html.ActiveClassPga("Index", "Documentos")">
+                            <a href="@Url.Action("Index","Documentos")" class="link">ASIENTO</a>
+                        </li>
+                    }
+                    
+                    @if (User.IsInRole("SGAC_Tipo_Documento"))
+                    {
+                        <li class="text-end link-sidebar @Html.ActiveClassPga("Index", "TipoDocumentos")">
+                            <a href="@Url.Action("Index","TipoDocumentos")" class="link">TIPO DOC.</a>
+                        </li>
+                    }
+
+                    @if (User.IsInRole("SGAC_Remitente"))
+                    {
+                        <li class="text-end link-sidebar @Html.ActiveClassPga("Index", "Dependencias")">
+                            <a href="@Url.Action("Index","Dependencias")" class="link">REMITENTE</a>
+                        </li>
+                    }
+
+                    @*<li class="text-end link-sidebar @Html.ActiveClassPga("ListaRecursosHumanos", "Documentos")">
+                    <a href="@Url.Action("ListaRecursosHumanos","Documentos")" class="link">RECURSOS HUMANOS</a>
+                </li>*@
+
+                </ul>
+            }
+        </nav>
+        <figure class="imgs-footer-sidebar mt-auto">
+            <img src="~/plantilla/images/cesac_logo.png" alt="" />
+            <img src="~/plantilla/images/itil.png" alt="" />
+        </figure>
+    </aside>
+</div>

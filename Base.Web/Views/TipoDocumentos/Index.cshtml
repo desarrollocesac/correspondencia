@@ -11,15 +11,18 @@
     <div class="intro-y col-span-12">
         <div class="intro-y box p-5">
 
-            @(Html.DevExtreme().Button()
-                              .ID("add-item")
-                              .Text("Nuevo Tipo")
-                              .Type(ButtonType.Success)
-                              .OnClick("nuevoTipo")
-                              )
+            @if (User.Claims.FirstOrDefault(x => x.Value == "SGAC_Tipo_Documento_Ver") != null)
+            {
+                @(Html.DevExtreme().Button()
+                  .ID("add-item")
+                  .Text("Nuevo Tipo")
+                  .Type(ButtonType.Success)
+                  .OnClick("nuevoTipo")
+                  )
 
-            <br />
-            <br />
+                <br />
+                <br />
+            }
 
             @(Html.DevExtreme().DataGrid<Base.Web.Data.Entities.TipoDocumento>()
                         .ID("gridTipoDocumento")
@@ -80,7 +83,7 @@
         )
         .OnCellPrepared("icono"))
 
-            
+
         </div>
     </div>
 </div>

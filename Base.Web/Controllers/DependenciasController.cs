@@ -4,6 +4,7 @@ using Base.Web.Data;
 using Base.Web.Data.Entities;
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
@@ -28,11 +29,13 @@ namespace Base.Web.Controllers
             _notyf = notyf;
         }
 
+        [Authorize(Policy = "Ver_Remitente")]
         public IActionResult Index()
         {
             return View();
         }
 
+        [Authorize(Policy = "Ver_Remitente")]
         [HttpGet]
         public async Task<object> VerTodo(DataSourceLoadOptions loadOptions)
         {
@@ -44,6 +47,19 @@ namespace Base.Web.Controllers
             return DataSourceLoader.Load(lista, loadOptions);
         }
 
+        [Authorize(Policy = "Ver_Asiento")]
+        [HttpGet]
+        public async Task<object> VerTodoParaDocumentos(DataSourceLoadOptions loadOptions)
+        {
+            var lista = await _context.DependenciaSet
+                            .AsNoTracking()
+                            .OrderByDescending(x => x.Nombre)
+                            .ToListAsync();
+
+            return DataSourceLoader.Load(lista, loadOptions);
+        }
+
+        [Authorize(Policy = "Crear_Remitente")]
         [HttpPost]
         public async Task<IActionResult> Agregar(string values)
         {
@@ -70,6 +86,7 @@ namespace Base.Web.Controllers
             return Ok(entidad);
         }
 
+        [Authorize(Policy = "Editar_Remitente")]
         [HttpPut]
         public async Task<IActionResult> Actualizar(Guid key, string values)
         {
@@ -90,6 +107,7 @@ namespace Base.Web.Controllers
             return Ok();
         }
 
+        [Authorize(Policy = "Eliminar_Remitente")]
         [HttpDelete]
         public async Task<IActionResult> Eliminar(Guid key)
         {

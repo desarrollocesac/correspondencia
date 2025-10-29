@@ -87,8 +87,28 @@ namespace Base.Web.Migrations
                         .HasMaxLength(400);
 
                     b.Property<string>("Asunto")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<string>("AsuntoEnvio")
                         .HasColumnType("varchar(350) CHARACTER SET utf8mb4")
                         .HasMaxLength(350);
+
+                    b.Property<string>("Condicion")
+                        .HasColumnType("varchar(120) CHARACTER SET utf8mb4")
+                        .HasMaxLength(120);
+
+                    b.Property<string>("DocumentoEscanedo")
+                        .HasColumnType("varchar(250) CHARACTER SET utf8mb4")
+                        .HasMaxLength(250);
+
+                    b.Property<Guid?>("DocumentoReferenciaId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid?>("EnviadoId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<bool>("EsRrHh")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<bool>("Estado")
                         .HasColumnType("tinyint(1)");
@@ -99,24 +119,40 @@ namespace Base.Web.Migrations
                     b.Property<DateTime?>("FechaDocumento")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<DateTime?>("FechaEntrega")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("FechaEnvio")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<string>("Notas")
                         .HasColumnType("varchar(400) CHARACTER SET utf8mb4")
                         .HasMaxLength(400);
 
-                    b.Property<int>("Numero")
-                        .HasColumnType("int");
+                    b.Property<string>("Numero")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("NumeroEnvio")
+                        .HasColumnType("varchar(50) CHARACTER SET utf8mb4")
+                        .HasMaxLength(50);
 
                     b.Property<string>("Observacion")
                         .HasColumnType("varchar(500) CHARACTER SET utf8mb4")
                         .HasMaxLength(500);
 
-                    b.Property<Guid>("RemitenteAnexoId")
+                    b.Property<Guid?>("RemitenteAnexoId")
                         .HasColumnType("char(36)");
 
                     b.Property<Guid>("RemitenteId")
                         .HasColumnType("char(36)");
 
-                    b.Property<Guid>("TipoDocumentoId")
+                    b.Property<string>("TipoDocumento")
+                        .IsRequired()
+                        .HasColumnType("varchar(80) CHARACTER SET utf8mb4")
+                        .HasMaxLength(80);
+
+                    b.Property<Guid?>("TipoDocumentoId")
                         .HasColumnType("char(36)");
 
                     b.HasKey("Id");

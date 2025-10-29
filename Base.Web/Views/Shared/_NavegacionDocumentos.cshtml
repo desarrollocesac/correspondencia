@@ -1,0 +1,51 @@
+﻿<nav class="side-nav">
+    <a href="" class="intro-x flex items-center pl-5 pt-4">
+        <img alt="Logo del proyecto" class="w-6" src="~/images/logo.svg">
+        <span class="hidden xl:block text-white text-lg ml-3"> SGD<span class="font-medium">- CESAC</span> </span>
+    </a>
+    <div class="side-nav__devider my-6"></div>
+    <ul>
+        <li>
+            <a href="javascript:;" class="side-menu @Html.MenuActiveClass("Documentos")">
+                <div class="side-menu__icon"> <i data-feather="home"></i> </div>
+                <div class="side-menu__title">
+                    Documentos
+                    <div class="side-menu__sub-icon"> <i data-feather="chevron-down"></i> </div>
+                </div>
+            </a>
+            <ul class="@Html.OpenMenuClass("Documentos")">
+                <li>
+                    <a href="@Url.Action("Index","Documentos")" class="side-menu @Html.ActiveClass("Documentos","Index")">
+                        <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
+                        <div class="side-menu__title"> Asiento</div>
+                    </a>
+                </li>
+                @*<li>
+                <a href="@Url.Action("Index","TipoDocumentos")" class="side-menu @Html.ActiveClass("TipoDocumentos","Index")">
+                <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
+                <div class="side-menu__title"> Tipo Document.</div>
+                </a>
+                </li>*@
+                <li>
+                    <a href="@Url.Action("Index","Dependencias")" class="side-menu @Html.ActiveClass("Dependencias","Index")">
+                        <div class="side-menu__icon"> <i data-feather="activity"></i> </div>
+                        <div class="side-menu__title"> Remitente</div>
+                    </a>
+                </li>
+            </ul>
+        </li>
+        @*<li class="side-nav__devider my-6"></li>
+        <li>
+        <a asp-controller="Documentos" asp-action="ListaRecursosHumanos" class="side-menu">
+        <div class="side-menu__icon"> <i data-feather="archive"></i> </div>
+        <div class="side-menu__title"> Recursos Humanos </div>
+        </a>
+        </li>*@
+        <li>
+            <a asp-controller="Autentificacion" asp-action="Logout" class="side-menu">
+                <div class="side-menu__icon"> <i data-feather="log-out"></i> </div>
+                <div class="side-menu__title"> Salir </div>
+            </a>
+        </li>
+    </ul>
+</nav>

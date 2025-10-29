@@ -11,15 +11,18 @@
     <div class="intro-y col-span-12">
         <div class="intro-y box p-5">
 
-            @(Html.DevExtreme().Button()
-                              .ID("add-item")
-                              .Text("Nueva Dependencia")
-                              .Type(ButtonType.Success)
-                              .OnClick("nuevaDependencia")
-                              )
+            @if (User.Claims.FirstOrDefault(x => x.Value == "SGAC_Remitente_Ver") != null)
+            {
+                @(Html.DevExtreme().Button()
+                  .ID("add-item")
+                  .Text("Nueva Dependencia")
+                  .Type(ButtonType.Success)
+                  .OnClick("nuevaDependencia")
+                  )
 
-            <br />
-            <br />
+                <br />
+                <br />
+            }
 
             @(Html.DevExtreme().DataGrid<Base.Web.Data.Entities.Dependencia>()
                         .ID("gridDependencia")

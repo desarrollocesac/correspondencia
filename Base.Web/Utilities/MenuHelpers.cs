@@ -61,6 +61,21 @@ namespace Base.Web.Utilities
             return resultado;
         }
 
+        public static string ActiveClassPga(this IHtmlHelper htmlHelper, string actions = null, string controllers = null, string cssClass = "active")
+        {
+            var currentController = htmlHelper?.ViewContext.RouteData.Values["controller"] as string;
+            var currentAction = htmlHelper?.ViewContext.RouteData.Values["action"] as string;
+
+            var acceptedControllers = (controllers ?? currentController ?? "").Split(',');
+            var acceptedActions = (actions ?? currentAction ?? "").Split(',');
+
+            var resultado = acceptedControllers.Contains(currentController) && acceptedActions.Contains(currentAction)
+                ? cssClass
+                : "";
+
+            return resultado;
+        }
+
 
 
         private static List<MenuControladorDto> ListaMenuControlador()

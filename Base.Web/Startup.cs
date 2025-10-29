@@ -1,6 +1,7 @@
 using AspNetCoreHero.ToastNotification.Extensions;
 using Base.Web.Contracts;
 using Base.Web.Extensions;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
@@ -29,13 +30,20 @@ namespace Base.Web
 
             services.AddAutoMapper(typeof(Startup));
 
-            services.ConfigurePermisos();
-            services.ConfigureMysqlContext(Configuration);
-            services.ConfigureIdentity();
+            services.ConfigurePga();
 
-            services.ConfigureApplicationCookie(opts => {
-                opts.LoginPath = "/Autentificacion/Login";
-            });
+            services.ConfigurePermisos();
+            
+            services.ConfigureMysqlContext(Configuration);
+
+            //services.ConfigureIdentity();
+
+            //services.ConfigureApplicationCookie(opts =>
+            //{
+            //    opts.LoginPath = "/Autentificacion/Login";
+            //});
+
+            services.AddScoped<IClaimsTransformation, ClaimPersonalizados>();
 
             services.AddControllersWithViews().AddJsonOptions(options => options.JsonSerializerOptions.PropertyNamingPolicy = null);
         }
@@ -54,7 +62,7 @@ namespace Base.Web
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
-            app.ConfigureExceptionHandler(logger);
+            //app.ConfigureExceptionHandler(logger);
             app.UseNotyf();
             app.UseHttpsRedirection();
             app.UseStaticFiles();
@@ -68,7 +76,9 @@ namespace Base.Web
             {
                 endpoints.MapControllerRoute(
                     name: "default",
-                    pattern: "{controller=Autentificacion}/{action=Login}/{id?}");
+                    pattern: "{controller=Home}/{action=Index}/{id?}").RequireAuthorization();
+                    //pattern: "{controller=Documentos}/{action=Index}/{id?}").RequireAuthorization();
+                    //pattern: "{controller=Autentificacion}/{action=Login}/{id?}");
             });
         }
     }
